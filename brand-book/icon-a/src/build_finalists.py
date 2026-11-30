@@ -42,7 +42,7 @@ ol li:before{content:counter(n);width:22px;height:22px;border-radius:50%;backgro
 td,th{padding:13px 16px;text-align:left;font-size:17px;border-bottom:1px solid rgba(43,29,23,.14)}
 th{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;opacity:.65}
 .s{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
-.s3{background:#2B1D17;color:#F6F1E9}.s2{background:#93755B;color:#F6F1E9}.s1{border:1px solid rgba(43,29,23,.4)}
+.s3{background:#2B1D17;color:#F6F1E9}.s2{background:#C5C7CA;color:#2B1D17}.s1{border:1px solid rgba(43,29,23,.4)}
 '''
 def foot(n,t): return f'<div class="foot mono"><span>ARVERNA · the A icon · finalists</span><span>{t}</span><span>{n:02d}</span></div>'
 def avs(k,sizes=(120,64,36,20)):
@@ -61,7 +61,7 @@ for k,d in IC.items():
 <div style="position:absolute;left:70px;top:786px;width:520px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;height:120px">
 <div class="box" style="background:#E3D5BF;border-radius:14px"><img src="lockups/{k}-espresso.png"></div><div class="box" style="background:#C5C7CA;border-radius:14px"><img src="lockups/{k}-espresso.png"></div><div class="box" style="background:#2B1D17;border-radius:14px"><img src="lockups/{k}-silver.png"></div></div>
 <div style="position:absolute;left:650px;top:62px;right:70px"><div class="mono" style="opacity:.55">Finalist · the idea</div><h1 style="font-size:84px;margin:8px 0 6px">{d['n']}</h1>
-<div style="font-stretch:125%;font-weight:700;font-size:30px;color:#93755B;margin-bottom:22px">{d['line']}</div><p style="font-size:20.5px;line-height:1.5">{d['idea']}</p></div>
+<div style="font-stretch:125%;font-weight:700;font-size:30px;color:#2B1D17;opacity:.5;margin-bottom:22px">{d['line']}</div><p style="font-size:20.5px;line-height:1.5">{d['idea']}</p></div>
 <div style="position:absolute;left:650px;top:400px;width:420px"><div class="lab">How to read it</div><ol>{steps}</ol></div>
 <div style="position:absolute;left:1110px;top:400px;right:70px;display:grid;gap:20px">
 <div><div class="lab">Where it wins</div><p style="font-size:17.5px;line-height:1.42">{d['good']}</p></div>
@@ -69,7 +69,7 @@ for k,d in IC.items():
 <div><div class="lab">Best on</div><p style="font-size:17.5px;line-height:1.42">{d['use']}</p></div></div>{foot(n,d['n'])}</section>''')
     n+=1
     ph=lambda b,l,w,h:f'<div class="ph" style="width:{w}px;height:{h}px"><img src="mock/{k}-{b}.jpg"><span>{l}</span></div>'
-    hl=''.join(f'<div style="display:grid;gap:5px;justify-items:center;font-size:11px;color:#2B1D17"><div style="width:52px;height:52px;border-radius:50%;background:{c};border:1px solid rgba(43,29,23,.15);display:grid;place-items:center"><img src="marks/{k}-{f}.png" style="width:44%;height:44%;object-fit:contain"></div>{t}</div>' for c,f,t in [('#E3D5BF','espresso','New in'),('#C5C7CA','espresso','Denim'),('#2B1D17','silver','Reviews'),('#93755B','beige','Sizing'),('#F2A2BE','espresso','Sale')])
+    hl=''.join(f'<div style="display:grid;gap:5px;justify-items:center;font-size:11px;color:#2B1D17"><div style="width:52px;height:52px;border-radius:50%;background:{c};border:1px solid rgba(43,29,23,.15);display:grid;place-items:center"><img src="marks/{k}-{f}.png" style="width:44%;height:44%;object-fit:contain"></div>{t}</div>' for c,f,t in [('#E3D5BF','espresso','New in'),('#C5C7CA','espresso','Denim'),('#2B1D17','silver','Reviews'),('#F6F1E9','espresso','Sizing'),('#2B1D17','beige','Sale')])
     P.append(f'''<section class="page"><div style="position:absolute;left:70px;top:54px;right:70px;display:flex;justify-content:space-between;align-items:baseline"><h1 style="font-size:46px">{d['n']} in the real world</h1><span class="mono" style="opacity:.55">Exact icon placed on photos</span></div>
 <div style="position:absolute;left:70px;top:130px;display:flex;gap:20px">{ph('bagstreet','On the street',350,437)}{ph('bag','Shopping bag',350,437)}{ph('tag','Hang tag',350,437)}{ph('box','Gift box',350,437)}</div>
 <div style="position:absolute;left:70px;top:590px;display:flex;gap:20px">{ph('seal','Sticker seal',350,330)}
@@ -90,19 +90,15 @@ P.append(f'''<section class="page"><h1 style="position:absolute;left:70px;top:58
 n+=1
 # palette
 def sw(name,hx,role,share,fg,w,bgcss=None):
-    return f'<div style="flex:{w};background:{bgcss or hx};color:{fg};padding:24px 24px 22px;display:flex;flex-direction:column;justify-content:space-between"><div class="mono" style="opacity:.8">{share}</div><div><b style="font-stretch:125%;font-weight:800;font-size:28px;display:block">{name}</b><div class="mono" style="margin:6px 0 10px">{hx}</div><div style="font-size:15.5px;line-height:1.4">{role}</div></div></div>'
+    return f'<div style="flex:{w};background:{bgcss or hx};color:{fg};padding:30px 30px 28px;display:flex;flex-direction:column;justify-content:space-between"><div class="mono" style="opacity:.8">{share}</div><div><b style="font-stretch:125%;font-weight:800;font-size:34px;display:block">{name}</b><div class="mono" style="margin:8px 0 12px">{hx}</div><div style="font-size:16.5px;line-height:1.4">{role}</div></div></div>'
 SILV='linear-gradient(125deg,#E6E7E9 0%,#BFC2C6 38%,#DADCDE 55%,#A9ADB2 100%)'
-core=sw('Beige','#E3D5BF','The lead colour. Backgrounds, tags, tissue, posts.','About 45%','#2B1D17',4.2)+sw('Silver','#C5C7CA','The signature. Foil on bags and boxes, hardware, highlights. On screen a flat cool grey.','About 20%','#2B1D17',3,SILV)+sw('Ivory','#F6F1E9','Breathing room: website and page backgrounds.','About 15%','#2B1D17',2.2)+sw('Espresso','#2B1D17','Text, the icon and the wordmark.','About 10%','#F6F1E9',2)
-acc=sw('Mocha','#93755B','The brown of your wordmark. Boxes, bags, warm blocks.','Support','#F6F1E9',1)+sw('Washed denim','#84A3C8','Denim drops, sizing guides.','Accent','#2B1D17',1)+sw('Gloss','#F2A2BE','Sale, new-in, community.','Accent','#2B1D17',1)
-combos=''.join(f'<div style="display:grid;gap:6px;justify-items:center;font-size:12.5px"><div class="av" style="width:78px;height:78px;background:{HEX[b]};border:1px solid rgba(43,29,23,.14)"><img src="marks/a-line-{f}.png"></div>{lab}</div>' for b,f,lab in [('beige','espresso','best'),('ivory','espresso','best'),('espresso','silver','best'),('silver','espresso','best'),('mocha','ivory','large only'),('beige','silver','foil only')])
+core=sw('Beige','#E3D5BF','The lead colour. Bags, tags, tissue, post backgrounds.','About 45%','#2B1D17',4)+sw('Ivory','#F6F1E9','The quiet space around everything: website and pages.','About 25%','#2B1D17',2.6)+sw('Silver','#C5C7CA','The signature. Foil, hardware, the icon on dark.','About 15%','#2B1D17',2.4,SILV)+sw('Espresso','#2B1D17','Text, the icon, the wordmark, dark boxes.','About 15%','#F6F1E9',2.4)
+combos=''.join(f'<div style="display:grid;gap:8px;justify-items:center;font-size:13.5px"><div class="av" style="width:96px;height:96px;background:{HEX[b]};border:1px solid rgba(43,29,23,.14)"><img src="marks/a-line-{f}.png"></div>{lab}</div>' for b,f,lab in [('beige','espresso','Espresso on beige'),('ivory','espresso','Espresso on ivory'),('espresso','silver','Silver on espresso'),('silver','espresso','Espresso on silver'),('espresso','beige','Beige on espresso')])
 P.append(f'''<section class="page"><h1 style="position:absolute;left:70px;top:58px;font-size:52px">The final colour palette</h1>
-<p style="position:absolute;left:70px;top:128px;width:1000px;font-size:19px;line-height:1.45;opacity:.8">Silver and beige lead, as you asked. Ivory gives them air, espresso keeps everything readable, and three supporting colours appear in small amounts.</p>
-<div class="lab" style="position:absolute;left:70px;top:204px">Core</div>
-<div style="position:absolute;left:70px;top:232px;width:1460px;height:290px;display:flex;border-radius:24px;overflow:hidden;border:1px solid rgba(43,29,23,.16)">{core}</div>
-<div class="lab" style="position:absolute;left:70px;top:552px">Supporting, about 10% together</div>
-<div style="position:absolute;left:70px;top:580px;width:760px;height:230px;display:flex;border-radius:24px;overflow:hidden">{acc}</div>
-<div style="position:absolute;left:880px;top:552px;right:70px"><div class="lab">How the icon may be coloured</div><div style="display:flex;gap:16px;margin:6px 0 20px">{combos}</div>
-<div style="display:grid;gap:8px;font-size:16.5px;line-height:1.4"><div><b>Silver needs a dark ground on screen.</b> Flat silver on beige is almost invisible, so online the silver icon sits on espresso.</div><div><b>In print, silver is real foil or metallic ink</b> (Pantone 877 C). Foil reflects light, so it works on beige and mocha too.</div><div><b>Text</b> is always espresso on beige or ivory, or ivory on espresso.</div></div></div>{foot(n,"Colour")}</section>''')
+<p style="position:absolute;left:70px;top:128px;width:1000px;font-size:19px;line-height:1.45;opacity:.8">Four colours, nothing else. Two warm neutrals, one metal, one dark. No pink, no blue, no accents.</p>
+<div style="position:absolute;left:70px;top:206px;width:1460px;height:380px;display:flex;border-radius:26px;overflow:hidden;border:1px solid rgba(43,29,23,.16)">{core}</div>
+<div style="position:absolute;left:70px;top:630px;width:700px"><div class="lab">The only ways to colour the icon</div><div style="display:flex;gap:22px;margin-top:8px">{combos}</div></div>
+<div style="position:absolute;left:880px;top:630px;right:70px;display:grid;gap:12px;font-size:17px;line-height:1.42"><div class="lab" style="margin:0">Three rules</div><div><b>One dark, one light.</b> Every design pairs espresso with beige, ivory or silver. That contrast is what keeps it modern.</div><div><b>Silver is a finish, not a fill.</b> In print it is real foil or metallic ink (Pantone 877 C). On screen it is a flat cool grey, and a silver icon or silver text goes only on espresso.</div><div><b>Colour comes from the clothes.</b> The denim, the leather and the model bring the colour. The brand stays neutral around them.</div></div>{foot(n,"Colour")}</section>''')
 n+=1
 P.append(f'''<section class="page dark"><h1 style="position:absolute;left:70px;top:70px;font-size:64px">Next step</h1>
 <div style="position:absolute;left:70px;top:230px;width:860px;display:grid;gap:26px;font-size:21px;line-height:1.45">

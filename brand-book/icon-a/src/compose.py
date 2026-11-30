@@ -3,7 +3,7 @@ from PIL import Image, ImageFilter
 I=sys.argv[1]
 COL={'espresso':(0x2B,0x1D,0x17),'oat':(0xEF,0xE6,0xD8),'mocha':(0x93,0x75,0x5B),'silver':(0xD2,0xD4,0xD7)}
 # base: (centre x, centre y, max w, max h, ink, art kind, opacity)
-SPEC={'bag':(892,1330,560,640,'silver','lockup',.96),'bagstreet':(896,985,330,330,'espresso','mark',.9),
+SPEC={'bag':(892,1330,560,640,'espresso','lockup',.93),'bagstreet':(896,985,330,330,'silver','mark',.95),
       'tag':(909,1330,430,620,'espresso','lockup',.92),'box':(1095,1080,520,560,'silver','mark',.95),'seal':(1024,1011,150,150,'espresso','mark',.92)}
 def place(base,art,cx,cy,mw,mh,ink,op):
     b=np.asarray(base.convert('RGB')).astype(float)
@@ -18,7 +18,8 @@ def place(base,art,cx,cy,mw,mh,ink,op):
     al=(al*op)[:,:,None]; return Image.fromarray((b*(1-al)+inkl*al).astype(np.uint8))
 for icon in ['her','a-line','stride']:
     for bn,(cx,cy,mw,mh,ink,kind,op) in SPEC.items():
-        base=Image.open(f'{I}/bases/m-{bn}.jpg')
+        import os
+        base=Image.open(f'{I}/bases/t-{bn}.jpg' if os.path.exists(f'{I}/bases/t-{bn}.jpg') else f'{I}/bases/m-{bn}.jpg')
         art=Image.open(f'{I}/lockups/{icon}-oat.png') if kind=='lockup' else Image.open(f'{I}/marks/{icon}-oat.png')
         out=place(base,art,cx,cy,mw,mh,ink,op)
         w,h=out.size
