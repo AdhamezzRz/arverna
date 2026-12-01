@@ -43,8 +43,22 @@ h1{font-stretch:125%;font-weight:800;line-height:.95;letter-spacing:-.01em}
 .card{border-radius:22px;position:relative;overflow:hidden;display:grid;place-items:center}
 .lab{position:absolute;left:14px;bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 '''
-def mark(k,fill,w,h): return f'<div class="m" style="--u:url({uri(f'marks/{k}-oat.png')});width:{w}px;height:{h}px;background:{fill}"></div>'
-def lock(k,fill,w): return f'<div class="m" style="--u:url({uri(f'lockups/{k}-oat.png')});width:{w}px;height:{int(w*.62)}px;background:{fill}"></div>'
+import numpy as np, hashlib
+_STOPS=[(0,(0xF4,0xF4,0xF5)),(.32,(0xB4,0xB8,0xBD)),(.5,(0xEE,0xEF,0xF0)),(.74,(0x98,0x9C,0xA2)),(1,(0xDC,0xDD,0xDF))]
+def art(rel,fill,mx):
+    name=hashlib.md5((rel+fill+str(mx)).encode()).hexdigest()[:12]+'.png'; out=os.path.join(HERE,'pal',name)
+    if not os.path.exists(out):
+        A=Image.open(os.path.join(HERE,rel)).getchannel('A'); A.thumbnail((mx,mx),Image.LANCZOS); w,h=A.size
+        if fill.startswith('#'):
+            rgb=np.zeros((h,w,3),np.uint8); rgb[:]=[int(fill[i:i+2],16) for i in (1,3,5)]
+        else:
+            yy,xx=np.mgrid[0:h,0:w]; t=(xx*.82+yy*.57); t=(t-t.min())/(t.max()-t.min()); rgb=np.zeros((h,w,3))
+            for c in range(3): rgb[:,:,c]=np.interp(t,[s[0] for s in _STOPS],[s[1][c] for s in _STOPS])
+            rgb=rgb.astype(np.uint8)
+        im=Image.fromarray(rgb).convert('RGBA'); im.putalpha(A); im.save(out,optimize=True)
+    return 'pal/'+name
+def mark(k,fill,w,h): return f'<img src="{art(f"marks/{k}-oat.png",fill,700)}" style="width:{w}px;height:{h}px;object-fit:contain;display:block" alt="">'
+def lock(k,fill,w): return f'<img src="{art(f"lockups/{k}-oat.png",fill,900)}" style="width:{w}px;height:{int(w*.62)}px;object-fit:contain;display:block" alt="">'
 def foot(n,t): return f'<div class="foot mono"><span>ARVERNA · olive colour options</span><span>{t}</span><span>{n:02d}</span></div>'
 P=[]
 tiles=''
