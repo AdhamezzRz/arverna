@@ -33,7 +33,14 @@ def place(base,art,cx,cy,mw,mh,ink,op):
     tex=np.clip(g/L,.75,1.25); shade=np.clip(L/np.median(L[al>.5]),.6,1.35)
     inkl=np.clip(np.array(ink)[None,None,:]*(tex*shade**.8)[:,:,None],0,255); al=(al*op)[:,:,None]
     return Image.fromarray((b*(1-al)+inkl*al).astype(np.uint8))
+PRE='gz'
+if os.environ.get('THEME')=='minimal':   # ivory, light grey and charcoal only
+    CH=(0x2A,0x2A,0x28); LG=(0xDD,0xDD,0xDA); IV=(0xF5,0xF2,0xEC); PRE='gm'
+    B={'bag':retint('bag',(380,640,1420,1930),(600,1000,1200,1700),LG,.035,False),
+       'bagstreet':retint('bagstreet',(560,600,1230,1340),(700,750,1100,1200),IV,.035,False),
+       'box':retint('box',(236,478,1522,1690),(800,700,1400,1500),LG,.02,False),'tag':B['tag']}
+    SPEC={'bag':(892,1330,560,640,CH,'lockups',.93),'bagstreet':(896,985,340,340,CH,'marks',.93),'tag':(909,1330,430,620,CH,'lockups',.92),'box':(1095,1080,520,520,CH,'marks',.93)}
 for k in sys.argv[4:]:
     for bn,(cx,cy,mw,mh,ink,kind,op) in SPEC.items():
-        o=place(B[bn],Image.open(f'{I}/{kind}/gz-{k}-oat.png'),cx,cy,mw,mh,ink,op); o.thumbnail((1400,1400),Image.LANCZOS); o.save(f'{I}/mock/gz-{k}-{bn}.jpg',quality=90)
+        o=place(B[bn],Image.open(f'{I}/{kind}/gz-{k}-oat.png'),cx,cy,mw,mh,ink,op); o.thumbnail((1400,1400),Image.LANCZOS); o.save(f'{I}/mock/{PRE}-{k}-{bn}.jpg',quality=90)
 print('ok')
