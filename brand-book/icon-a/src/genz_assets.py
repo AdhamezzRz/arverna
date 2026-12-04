@@ -2,7 +2,7 @@
 import sys, os, numpy as np
 from PIL import Image, ImageFilter
 PNG,I,WORD=sys.argv[1:4]
-ORDER=['block','cut','dot','split','varsity','bolt','pixel','slice','echo','tape','lower','arv']
+ORDER=sorted(f[:-4] for f in os.listdir(PNG) if f.endswith('.png'))
 for k in ORDER:
     im=Image.open(f'{PNG}/{k}.png').convert('RGBA'); A=im.getchannel('A'); bb=A.getbbox(); A=A.crop(bb)
     m=Image.new('RGBA',A.size,(0xEF,0xE6,0xD8,0)); m.putalpha(A); m.save(f'{I}/marks/gz-{k}-oat.png')

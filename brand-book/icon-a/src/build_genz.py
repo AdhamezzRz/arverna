@@ -1,8 +1,8 @@
-# Gen Z letter-A icon deck. Usage: [THEME=minimal] python3 build_genz.py <out.html>
+# Gen Z letter-A icon deck. Usage: [THEME=minimal] [SET=2] python3 build_genz.py <out.html>
 import sys, os, hashlib, numpy as np
 from PIL import Image
 OUT=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(OUT))
-MIN=os.environ.get('THEME')=='minimal'
+MIN=os.environ.get('THEME')=='minimal'; SET2=os.environ.get('SET')=='2'; OFF=12 if SET2 else 0
 if MIN:   # ivory, light grey and charcoal only
     INK='#2A2A28'; IVORY='#F5F2EC'; LG='#DDDDDA'; GREY='#C6C6C2'; SOFT='#FBFAF7'; TONE='#9C9C98'
     PRE='gm'; PAGE=IVORY
@@ -34,7 +34,7 @@ def img(rel,fill,w,h,mx=700,extra=''): return f'<img src="{art(rel,fill,mx)}" st
 def mark(k,fill,s,extra=''): return img(f'marks/gz-{k}-oat.png',fill,s,s,max(120,min(900,s*3)),extra)
 def lock(k,fill,w): return img(f'lockups/gz-{k}-oat.png',fill,w,int(w*.62),900)
 def word(fill,w): return img('../refresh/assets/word-oat.png',fill,w,int(w*.16),900)
-def foot(n,t,c=INK): return f'<div class="foot mono" style="color:{c}"><span>ARVERNA · A icon · street direction</span><span>{t}</span><span>{n:02d}</span></div>'
+def foot(n,t,c=INK): return f'<div class="foot mono" style="color:{c}"><span>ARVERNA · A icon · {'second set' if SET2 else 'street direction'}</span><span>{t}</span><span>{n:02d}</span></div>'
 M=[
 ('block','BLOCK','The A of your own wordmark, made heavier. The simplest and the hardest to get wrong.'),
 ('cut','CUT','One diagonal slash replaces the crossbar. Fast and sharp, like a price tag being cut.'),
@@ -49,7 +49,24 @@ M=[
 ('lower','LOWERCASE','A small "a" and a square full stop. Quiet and confident.'),
 ('arv','ARV','A short name in place of a letter, the way Bershka shortens to BSK.'),
 ]
+if SET2:
+    M=[
+    ('arch','ARCH','A solid A with a doorway cut into it, like the stone arches of old Hebron.'),
+    ('link','LINK','The A and the V of ARVERNA sharing one stroke. A monogram, not only a letter.'),
+    ('badge','BADGE','The A punched out of a circle. A ready-made stamp, sticker and profile picture.'),
+    ('tile','TILE','The A cut out of a square and running off the bottom edge, like a cropped poster.'),
+    ('line','LINE','Only the outline, with a solid centre. Light on the page, still bold in shape.'),
+    ('rush','RUSH','Leaning forward with a speed line through it. Sporty and fast.'),
+    ('label','LABEL','The A inside square brackets, like a size tag or a caption.'),
+    ('puff','PUFF','Rounded like a puffer jacket. Friendly without being cute.'),
+    ('scan','SCAN','Built from horizontal lines, like a screen or a barcode.'),
+    ('at','AT','A small "a" in a ring, a nod to the @ in your Instagram name.'),
+    ('plus','PLUS','A plus: the top grade. It can also name things, like A+ denim or A+ basics.'),
+    ('grin','GRIN','A wide smile cut through the letter. The friendliest of the set.'),
+    ]
 IDX={k:i for i,(k,_,_) in enumerate(M)}
+HEAD="Twelve<br>more A's." if SET2 else "Twelve A's<br>for the<br>street."
+COVMARK='link' if SET2 else 'tape'
 css='''
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111;font-family:Archivo,sans-serif;color:INKC}
@@ -66,16 +83,16 @@ li{list-style:none;padding-left:26px;position:relative;font-size:18px;line-heigh
 li:before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;background:ACCC}
 '''
 css=css.replace('INKC',INK).replace('PAGEC',PAGE).replace('ACCC',ACC)
-COVTXT=('The same twelve bold A\'s, now in the quietest palette possible: ivory, light grey and one charcoal. Nothing else.' if MIN else 'Heavier, younger and not feminine. Flat, bold letters in the family of Bershka and Pull&amp;Bear, made to be stamped on a bag, a hoodie or a profile picture.')
+COVTXT=('A second set of bold, unisex A marks, numbered 13 to 24, in the same quiet ivory and light grey. Four alternative palettes are at the end.' if SET2 else 'The same twelve bold A\'s, now in the quietest palette possible: ivory, light grey and one charcoal. Nothing else.' if MIN else 'Heavier, younger and not feminine. Flat, bold letters in the family of Bershka and Pull&amp;Bear, made to be stamped on a bag, a hoodie or a profile picture.')
 P=[]
 # 1 cover
 strip=''.join(f'<div style="width:86px;height:86px;display:grid;place-items:center">{mark(k,COV[2] if i%4 else COV[3],60)}</div>' for i,(k,_,_) in enumerate(M))
 P.append(f'''<section class="page" style="background:{COV[0]};color:{COV[1]}">
 <div style="position:absolute;left:70px;top:60px">{word(COV[1],230)}</div>
 <div class="mono" style="position:absolute;right:70px;top:66px;opacity:.6">{'Brand icon · quiet colours' if MIN else 'Brand icon · new direction'}</div>
-<h1 style="position:absolute;left:70px;top:226px;font-size:106px;white-space:nowrap">Twelve A's<br>for the<br>street.</h1>
-<p style="position:absolute;left:70px;top:590px;width:700px;font-size:22px;line-height:1.5;opacity:.82">{COVTXT}</p>
-<div style="position:absolute;right:100px;top:200px">{mark('tape',COV[1],450)}</div>
+<h1 style="position:absolute;left:70px;top:226px;font-size:106px;white-space:nowrap">{HEAD}</h1>
+<p style="position:absolute;left:70px;top:{480 if SET2 else 590}px;width:700px;font-size:22px;line-height:1.5;opacity:.82">{COVTXT}</p>
+<div style="position:absolute;right:100px;top:200px">{mark(COVMARK,COV[1],450)}</div>
 <div style="position:absolute;left:58px;right:58px;bottom:84px;display:flex;justify-content:space-between;border-top:1px solid {COV[1]}33;padding-top:22px">{strip}</div>
 {foot(1,'Twelve options',COV[1])}</section>''')
 # 2 what changed
@@ -93,6 +110,7 @@ P.append(f'''<section class="page">
 <div style="position:absolute;left:766px;top:378px;font-size:54px;font-weight:900;color:{ACC}">→</div>
 <div style="position:absolute;left:70px;right:70px;top:630px;display:flex;gap:44px">{rl}</div>
 {foot(2,'The brief')}</section>''')
+if SET2: P.pop()
 # 3-4 grids
 for g in range(2):
     cells=''
@@ -100,18 +118,23 @@ for g in range(2):
         k,nm,idea=M[g*6+j]; bg,fg=SCH[j]
         cells+=f'''<div><div class="card" style="width:474px;height:250px;background:{bg};{BORDER}">{mark(k,fg,150)}
 <div style="position:absolute;right:16px;bottom:14px;display:flex;gap:10px;align-items:flex-end">{mark(k,fg,30)}{mark(k,fg,16)}</div>
-<div class="mono" style="position:absolute;left:16px;top:14px;color:{fg};opacity:.6;font-size:11.5px">{g*6+j+1:02d}</div></div>
+<div class="mono" style="position:absolute;left:16px;top:14px;color:{fg};opacity:.6;font-size:11.5px">{OFF+g*6+j+1:02d}</div></div>
 <div class="nm" style="margin:12px 0 4px">{nm}</div><p style="font-size:15.5px;line-height:1.4;opacity:.8;width:460px">{idea}</p></div>'''
     P.append(f'''<section class="page">
 <div class="mono" style="position:absolute;left:70px;top:58px;opacity:.55">The twelve · {g+1} of 2</div>
-<h1 style="position:absolute;left:70px;top:88px;font-size:50px">{"Options 01 to 06" if g==0 else "Options 07 to 12"}</h1>
+<h1 style="position:absolute;left:70px;top:88px;font-size:50px">Options {OFF+g*6+1:02d} to {OFF+g*6+6:02d}</h1>
 <div style="position:absolute;left:70px;top:176px;display:grid;grid-template-columns:repeat(3,474px);gap:26px 19px">{cells}</div>
-{foot(3+g,'Small copies in each corner show 30 and 16 pixels')}</section>''')
+{foot(len(P)+1,'Small copies in each corner show 30 and 16 pixels')}</section>''')
 # 5-8 top four
 TOP=[('tape','My pick',['Looks hand-built, which is what streetwear labels want right now.','Not symmetrical, so it has attitude without any decoration.','The three strips can land one by one in a reel: an instant logo animation.']),
      ('block','The safe one',['Same letter shapes as the ARVERNA wordmark, so the two always match.','Reads at any size, on any material, in one colour.','Nothing in it can go out of fashion.']),
      ('dot','The clever one',['One small move makes it yours. No other fashion A has the dot.','The dot can travel alone: a full stop after headlines, a button, a sticker.','Reads as a person in a doorway without being cute.']),
      ('slice','The loud one',['Looks like movement: a glitch, or a stack of folded denim.','Each band can take its own colour, or slide for animation.','Needs some size. Under 24 pixels the bands close up, so tiny uses fall back to BLOCK.'])]
+if SET2:
+    TOP=[('link','My pick',['It is a monogram of your own name, so no other brand can have it.','Three equal strokes: easy to embroider, emboss or cut as a metal tag.','From far away it is one zigzag. Up close it is an A and a V.']),
+         ('arch','The one with a story',['Ties the brand to Hebron with no folklore, only a doorway.','The heaviest shape of the set, so it holds on denim patches and rivets.','The arch can become a window for photos in posts and stories.']),
+         ('badge','The stamp',['Already a circle, so it drops straight into a profile picture, a sticker or a button.','Works as a seal on tissue paper and boxes.','The plainest idea of the four. It depends on the letter being drawn well.']),
+         ('label','The fashion one',['The brackets can hold anything: sizes, prices, dates, the word NEW.','That gives you a whole graphic system, not only an icon.','It is wider than it is tall, so the A gets smaller inside a round profile picture.'])]
 POS={'bagstreet':'50% 38%','bag':'50% 70%','tag':'50% 66%','box':'62% 44%'}
 for n,(k,tagl,why) in enumerate(TOP):
     _,nm,idea=M[IDX[k]]
@@ -119,7 +142,7 @@ for n,(k,tagl,why) in enumerate(TOP):
     tiles=''.join(f'<div class="card" style="width:112px;height:112px;background:{bg};{BORDER}">{mark(k,fg,62)}</div>' for bg,fg in TILES)
     sizes=''.join(f'<div style="display:grid;gap:6px;justify-items:center">{mark(k,INK,s)}<span class="mono" style="font-size:10px;opacity:.5">{s}</span></div>' for s in (48,32,24,16))
     P.append(f'''<section class="page">
-<div class="mono" style="position:absolute;left:70px;top:62px;opacity:.55">Option {IDX[k]+1:02d} · {tagl}</div>
+<div class="mono" style="position:absolute;left:70px;top:62px;opacity:.55">Option {IDX[k]+1+OFF:02d} · {tagl}</div>
 <h1 style="position:absolute;left:70px;top:94px;font-size:96px">{nm}</h1>
 <p style="position:absolute;left:70px;top:212px;width:520px;font-size:21px;line-height:1.45">{idea}</p>
 <ul style="position:absolute;left:70px;top:336px;width:520px">{''.join(f'<li>{w}</li>' for w in why)}</ul>
@@ -127,7 +150,7 @@ for n,(k,tagl,why) in enumerate(TOP):
 <div style="position:absolute;left:70px;top:752px;display:flex;gap:26px;align-items:flex-end">{sizes}
 <div style="margin-left:34px;border-left:1px solid rgba(30,31,26,.2);padding-left:34px">{lock(k,INK,190)}</div></div>
 <div style="position:absolute;left:640px;top:62px;display:grid;grid-template-columns:437px 437px;gap:16px">{ph}</div>
-{foot(5+n,'Finalist '+str(n+1)+' of 4')}</section>''')
+{foot(len(P)+1,'Finalist '+str(n+1)+' of 4')}</section>''')
 # 9 side by side
 cols=''
 for k,tagl,_ in TOP:
@@ -137,12 +160,12 @@ for k,tagl,_ in TOP:
 <div style="display:flex;gap:14px"><div class="card" style="flex:1;height:166px;background:{SIDE[1][0]}">{mark(k,SIDE[1][1],82)}</div><div class="card" style="flex:1;height:166px;background:{SIDE[2][0]}">{mark(k,SIDE[2][1],82)}</div></div>
 <div class="card" style="height:172px;background:#FFFDF8;border:1px solid rgba(30,31,26,.12)">{lock(k,INK,210)}</div>
 <div style="display:flex;gap:16px;align-items:center;margin-top:4px"><div style="width:74px;height:74px;border-radius:50%;background:{SIDE[3][0]};display:grid;place-items:center">{mark(k,SIDE[3][1],40)}</div><div style="width:44px;height:44px;border-radius:50%;background:{SIDE[3][0]};display:grid;place-items:center">{mark(k,SIDE[3][1],24)}</div>
-<div><div class="nm" style="font-size:20px">{IDX[k]+1:02d} {nm}</div><div class="mono" style="font-size:11px;opacity:.55;margin-top:3px">{tagl}</div></div></div></div>'''
+<div><div class="nm" style="font-size:20px">{IDX[k]+1+OFF:02d} {nm}</div><div class="mono" style="font-size:11px;opacity:.55;margin-top:3px">{tagl}</div></div></div></div>'''
 P.append(f'''<section class="page">
 <div class="mono" style="position:absolute;left:70px;top:58px;opacity:.55">Side by side</div>
 <h1 style="position:absolute;left:70px;top:88px;font-size:50px">The four finalists, same test.</h1>
 <div style="position:absolute;left:70px;top:176px;display:flex;gap:24px">{cols}</div>
-{foot(9,'Circles show the Instagram profile picture at two sizes')}</section>''')
+{foot(len(P)+1,'Circles show the Instagram profile picture at two sizes')}</section>''')
 if MIN:
     sw=[('Ivory',IVORY,'The base. Backgrounds, bags, boxes, the website.',INK,'60%'),('Light grey',LG,'The second surface. Cards, packaging, tissue paper.',INK,'25%'),('Grey',GREY,'Small details only. Lines, labels, quiet text.',INK,'10%'),('Charcoal',INK,'The icon and the text. Never a big area.',IVORY,'5%')]
     cols=''.join(f'<div style="flex:{fl};background:{hx};color:{fg};padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;{BORDER}"><span class="mono" style="opacity:.6">{sh} of the brand</span><div><div class="nm" style="font-size:30px">{n}</div><div class="mono" style="margin:8px 0 12px">{hx}</div><p style="font-size:17px;line-height:1.45;opacity:.85;max-width:300px">{r}</p></div></div>' for (n,hx,r,fg,sh),fl in zip(sw,(6,3.6,2.6,2.6)))
@@ -154,10 +177,28 @@ if MIN:
 <div style="position:absolute;left:70px;right:70px;top:748px;display:flex;gap:14px;align-items:center">
 <div class="card" style="width:150px;height:150px;background:{LG}">{mark('tape',INK,84)}</div><div class="card" style="width:150px;height:150px;background:{SOFT};{BORDER}">{mark('tape',TONE,84)}</div><div class="card" style="width:150px;height:150px;background:{GREY}">{mark('tape',SOFT,84)}</div><div class="card" style="width:150px;height:150px;background:{INK}">{mark('tape',IVORY,84)}</div>
 <p style="margin-left:26px;font-size:17px;line-height:1.5;opacity:.82;width:560px">The four ways the icon may appear: charcoal on grey for every day, grey on white and white on grey for a tone-on-tone print or embossing, and ivory on charcoal only when a dark version is needed.</p></div>
-{foot(10,'Four tones')}</section>''')
+{foot(len(P)+1,'Four tones')}</section>''')
+if SET2:
+    P.pop()
+    PALS=[('A','Ivory and light grey','Neutral. The one used in this file.',[('Ivory','#F5F2EC'),('Light grey','#DDDDDA'),('Grey','#C6C6C2'),('Charcoal','#2A2A28')]),
+          ('B','Bone and greige','Warmer. Closer to linen, sand and stone.',[('Bone','#F4EFE6'),('Greige','#DDD6CA'),('Taupe','#BDB4A6'),('Soft black','#2B2724')]),
+          ('C','Paper and silver','Cooler. Cleaner and a little more technical.',[('Paper','#F4F4F2'),('Silver','#DADDE0'),('Steel','#B5BABF'),('Graphite','#23262A')]),
+          ('D','Cloud','The lightest. Almost white, with a softer dark.',[('White','#FAFAF8'),('Fog','#E9E9E6'),('Ash','#D2D2CE'),('Slate','#3C3C3A')])]
+    cols=''
+    for L,nm,mood,sw in PALS:
+        dk=sw[3][1]; rows=''.join(f'<div style="height:70px;background:{hx};color:{sw[0][1] if j==3 else dk};display:flex;justify-content:space-between;align-items:center;padding:0 16px;{BORDER if j==0 else ""}"><b style="font-stretch:125%;font-weight:800;font-size:16px">{n}</b><span class="mono" style="font-size:12px">{hx}</span></div>' for j,(n,hx) in enumerate(sw))
+        cols+=f'''<div style="width:350px"><div style="display:flex;gap:12px;align-items:baseline;margin-bottom:12px"><span class="nm" style="font-size:34px">{L}</span><span class="nm" style="font-size:17px">{nm}</span></div>
+<div style="display:flex;height:250px"><div class="card" style="flex:1.35;border-radius:6px 0 0 6px;background:{sw[1][1]}">{mark('link',dk,120)}</div><div class="card" style="flex:1;border-radius:0 6px 6px 0;background:{sw[0][1]};{BORDER}">{mark('link',sw[2][1],80)}</div></div>
+<div style="margin-top:12px;border-radius:6px;overflow:hidden">{rows}</div><p style="font-size:16.5px;line-height:1.45;opacity:.82;margin-top:14px">{mood}</p></div>'''
+    P.append(f'''<section class="page">
+<div class="mono" style="position:absolute;left:70px;top:58px;opacity:.55">The colours</div>
+<h1 style="position:absolute;left:70px;top:88px;font-size:50px">Four quiet palettes.</h1>
+<p style="position:absolute;left:70px;top:160px;width:980px;font-size:20px;line-height:1.5;opacity:.82">All four are an ivory, two greys and one dark, with no accent colour. They differ only in temperature: neutral, warmer, cooler, lighter.</p>
+<div style="position:absolute;left:70px;top:262px;display:flex;gap:20px">{cols}</div>
+{foot(len(P)+1,'Pick A, B, C or D')}</section>''')
 # 10 next
-steps=[('Pick an icon','Send me a number from 01 to 12. You can also ask for a mix, for example the DOT idea in the VARSITY style.'),
-       ('Confirm the colours' if MIN else 'Pick the olive',('Tell me if this ivory and light grey palette is the one. I can make it a touch warmer or cooler if you want.' if MIN else 'Colours here use Olive Stone, the one you liked. The six olive options are still open, so send me the number you want.')),
+steps=[('Pick an icon',('Send me a number. This file is 13 to 24 and the first file was 01 to 12, so any of the 24 is fine.' if SET2 else 'Send me a number from 01 to 12. You can also ask for a mix, for example the DOT idea in the VARSITY style.')),
+       ('Pick a palette' if SET2 else 'Confirm the colours' if MIN else 'Pick the olive',('Send me a letter: A, B, C or D from the page before this one.' if SET2 else 'Tell me if this ivory and light grey palette is the one. I can make it a touch warmer or cooler if you want.' if MIN else 'Colours here use Olive Stone, the one you liked. The six olive options are still open, so send me the number you want.')),
        ('I finish it','Final logo files in every colour and format, new mockups, profile pictures, and the brand book updated to match.')]
 st=''.join(f'<div style="flex:1;border-top:3px solid {END[1]};padding-top:18px"><div class="mono" style="opacity:.55">Step {i+1}</div><div class="nm" style="margin:8px 0 10px;font-size:27px">{a}</div><p style="font-size:18px;line-height:1.5;opacity:.85">{b}</p></div>' for i,(a,b) in enumerate(steps))
 P.append(f'''<section class="page" style="background:{END[0]};color:{END[1]}">
