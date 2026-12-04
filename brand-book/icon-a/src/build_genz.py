@@ -2,7 +2,7 @@
 import sys, os, hashlib, numpy as np
 from PIL import Image
 OUT=sys.argv[1]; HERE=os.path.dirname(os.path.abspath(OUT))
-MIN=os.environ.get('THEME')=='minimal'; SET2=os.environ.get('SET')=='2'; OFF=12 if SET2 else 0
+MIN=os.environ.get('THEME')=='minimal'; SETN=int(os.environ.get('SET','1')); SET2=SETN>=2; SET3=SETN==3; OFF=12*(SETN-1)
 if MIN:   # ivory, light grey and charcoal only
     INK='#2A2A28'; IVORY='#F5F2EC'; LG='#DDDDDA'; GREY='#C6C6C2'; SOFT='#FBFAF7'; TONE='#9C9C98'
     PRE='gm'; PAGE=IVORY
@@ -34,7 +34,7 @@ def img(rel,fill,w,h,mx=700,extra=''): return f'<img src="{art(rel,fill,mx)}" st
 def mark(k,fill,s,extra=''): return img(f'marks/gz-{k}-oat.png',fill,s,s,max(120,min(900,s*3)),extra)
 def lock(k,fill,w): return img(f'lockups/gz-{k}-oat.png',fill,w,int(w*.62),900)
 def word(fill,w): return img('../refresh/assets/word-oat.png',fill,w,int(w*.16),900)
-def foot(n,t,c=INK): return f'<div class="foot mono" style="color:{c}"><span>ARVERNA · A icon · {'second set' if SET2 else 'street direction'}</span><span>{t}</span><span>{n:02d}</span></div>'
+def foot(n,t,c=INK): return f'<div class="foot mono" style="color:{c}"><span>ARVERNA · A icon · {'A + V monogram' if SET3 else 'second set' if SET2 else 'street direction'}</span><span>{t}</span><span>{n:02d}</span></div>'
 M=[
 ('block','BLOCK','The A of your own wordmark, made heavier. The simplest and the hardest to get wrong.'),
 ('cut','CUT','One diagonal slash replaces the crossbar. Fast and sharp, like a price tag being cut.'),
@@ -64,9 +64,24 @@ if SET2:
     ('plus','PLUS','A plus: the top grade. It can also name things, like A+ denim or A+ basics.'),
     ('grin','GRIN','A wide smile cut through the letter. The friendliest of the set.'),
     ]
+if SET3:
+    M=[
+    ('avzig','ZIG','The A and the V share one thick stroke and become a single block. The cleanest of the set.'),
+    ('avfold','FOLD','The same monogram built from strips of tape that cross over and under.'),
+    ('avhalf','HALF','A solid A with the V drawn only as an outline: half filled, half open.'),
+    ('avmirror','MIRROR','A on top, V underneath as its reflection. Tall and narrow, like a label.'),
+    ('avblocks','BLOCKS','Two solid blocks, one pointing up and one pointing down, fitted together.'),
+    ('avnest','NEST','A bold A with a small V sitting inside it. You see the A first, then find the V.'),
+    ('avline','OUTLINE','Only the outline of the monogram. Made for big prints on shirts and bags.'),
+    ('avglitch','GLITCH','The monogram sliced into three bands that slide apart.'),
+    ('avtype','SHORT','Simply AV in heavy wide letters like your wordmark, the way Bershka uses BSK.'),
+    ('avlow','LOWERCASE','Small letters and a square full stop: av.'),
+    ('avtile','TILE','The monogram cut out of a square. A ready-made app icon and woven label.'),
+    ('avbadge','BADGE','The monogram cut out of a circle. A ready-made sticker and profile picture.'),
+    ]
 IDX={k:i for i,(k,_,_) in enumerate(M)}
-HEAD="Twelve<br>more A's." if SET2 else "Twelve A's<br>for the<br>street."
-COVMARK='link' if SET2 else 'tape'
+HEAD="A + V,<br>one icon." if SET3 else "Twelve<br>more A's." if SET2 else "Twelve A's<br>for the<br>street."
+COVMARK='avzig' if SET3 else 'link' if SET2 else 'tape'
 css='''
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111;font-family:Archivo,sans-serif;color:INKC}
@@ -83,7 +98,7 @@ li{list-style:none;padding-left:26px;position:relative;font-size:18px;line-heigh
 li:before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;background:ACCC}
 '''
 css=css.replace('INKC',INK).replace('PAGEC',PAGE).replace('ACCC',ACC)
-COVTXT=('A second set of bold, unisex A marks, numbered 13 to 24, in the same quiet ivory and light grey. Four alternative palettes are at the end.' if SET2 else 'The same twelve bold A\'s, now in the quietest palette possible: ivory, light grey and one charcoal. Nothing else.' if MIN else 'Heavier, younger and not feminine. Flat, bold letters in the family of Bershka and Pull&amp;Bear, made to be stamped on a bag, a hoodie or a profile picture.')
+COVTXT=('Twelve ways to join the A and the V of ARVERNA in one bold, street-style icon. Numbered 25 to 36.' if SET3 else 'A second set of bold, unisex A marks, numbered 13 to 24, in the same quiet ivory and light grey. Four alternative palettes are at the end.' if SET2 else 'The same twelve bold A\'s, now in the quietest palette possible: ivory, light grey and one charcoal. Nothing else.' if MIN else 'Heavier, younger and not feminine. Flat, bold letters in the family of Bershka and Pull&amp;Bear, made to be stamped on a bag, a hoodie or a profile picture.')
 P=[]
 # 1 cover
 strip=''.join(f'<div style="width:86px;height:86px;display:grid;place-items:center">{mark(k,COV[2] if i%4 else COV[3],60)}</div>' for i,(k,_,_) in enumerate(M))
@@ -135,6 +150,11 @@ if SET2:
          ('arch','The one with a story',['Ties the brand to Hebron with no folklore, only a doorway.','The heaviest shape of the set, so it holds on denim patches and rivets.','The arch can become a window for photos in posts and stories.']),
          ('badge','The stamp',['Already a circle, so it drops straight into a profile picture, a sticker or a button.','Works as a seal on tissue paper and boxes.','The plainest idea of the four. It depends on the letter being drawn well.']),
          ('label','The fashion one',['The brackets can hold anything: sizes, prices, dates, the word NEW.','That gives you a whole graphic system, not only an icon.','It is wider than it is tall, so the A gets smaller inside a round profile picture.'])]
+if SET3:
+    TOP=[('avzig','My pick',['One block, one colour, no small parts. It prints, embroiders and embosses without problems.','Still clear at 16 pixels.','It is the monogram of your own name, so no other brand can have it.']),
+         ('avfold','The street one',['Looks hand-made, like tape on a studio wall.','The strips can land one by one in a reel: an instant logo animation.','The thin gaps close up under about 24 pixels, so tiny uses fall back to ZIG.']),
+         ('avhalf','The fashion one',['Solid next to outline is a streetwear classic, and it shows the two letters as two different things.','The outline V can be filled with a colour or a photo in campaigns.','The outline is thin, so it needs some size.']),
+         ('avmirror','The tall one',['The only vertical option: it fits a zip pull, a neck label and the spine of a box.','Reads top to bottom as A, then V, with no confusion.','In a round profile picture it sits smaller than the others.'])]
 POS={'bagstreet':'50% 38%','bag':'50% 70%','tag':'50% 66%','box':'62% 44%'}
 for n,(k,tagl,why) in enumerate(TOP):
     _,nm,idea=M[IDX[k]]
@@ -188,7 +208,7 @@ if SET2:
     for L,nm,mood,sw in PALS:
         dk=sw[3][1]; rows=''.join(f'<div style="height:70px;background:{hx};color:{sw[0][1] if j==3 else dk};display:flex;justify-content:space-between;align-items:center;padding:0 16px;{BORDER if j==0 else ""}"><b style="font-stretch:125%;font-weight:800;font-size:16px">{n}</b><span class="mono" style="font-size:12px">{hx}</span></div>' for j,(n,hx) in enumerate(sw))
         cols+=f'''<div style="width:350px"><div style="display:flex;gap:12px;align-items:baseline;margin-bottom:12px"><span class="nm" style="font-size:34px">{L}</span><span class="nm" style="font-size:17px">{nm}</span></div>
-<div style="display:flex;height:250px"><div class="card" style="flex:1.35;border-radius:6px 0 0 6px;background:{sw[1][1]}">{mark('link',dk,120)}</div><div class="card" style="flex:1;border-radius:0 6px 6px 0;background:{sw[0][1]};{BORDER}">{mark('link',sw[2][1],80)}</div></div>
+<div style="display:flex;height:250px"><div class="card" style="flex:1.35;border-radius:6px 0 0 6px;background:{sw[1][1]}">{mark(COVMARK,dk,120)}</div><div class="card" style="flex:1;border-radius:0 6px 6px 0;background:{sw[0][1]};{BORDER}">{mark(COVMARK,sw[2][1],80)}</div></div>
 <div style="margin-top:12px;border-radius:6px;overflow:hidden">{rows}</div><p style="font-size:16.5px;line-height:1.45;opacity:.82;margin-top:14px">{mood}</p></div>'''
     P.append(f'''<section class="page">
 <div class="mono" style="position:absolute;left:70px;top:58px;opacity:.55">The colours</div>
@@ -197,7 +217,7 @@ if SET2:
 <div style="position:absolute;left:70px;top:262px;display:flex;gap:20px">{cols}</div>
 {foot(len(P)+1,'Pick A, B, C or D')}</section>''')
 # 10 next
-steps=[('Pick an icon',('Send me a number. This file is 13 to 24 and the first file was 01 to 12, so any of the 24 is fine.' if SET2 else 'Send me a number from 01 to 12. You can also ask for a mix, for example the DOT idea in the VARSITY style.')),
+steps=[('Pick an icon',('Send me a number. This file is 25 to 36. Anything from the earlier files, 01 to 24, is still fine too.' if SET3 else 'Send me a number. This file is 13 to 24 and the first file was 01 to 12, so any of the 24 is fine.' if SET2 else 'Send me a number from 01 to 12. You can also ask for a mix, for example the DOT idea in the VARSITY style.')),
        ('Pick a palette' if SET2 else 'Confirm the colours' if MIN else 'Pick the olive',('Send me a letter: A, B, C or D from the page before this one.' if SET2 else 'Tell me if this ivory and light grey palette is the one. I can make it a touch warmer or cooler if you want.' if MIN else 'Colours here use Olive Stone, the one you liked. The six olive options are still open, so send me the number you want.')),
        ('I finish it','Final logo files in every colour and format, new mockups, profile pictures, and the brand book updated to match.')]
 st=''.join(f'<div style="flex:1;border-top:3px solid {END[1]};padding-top:18px"><div class="mono" style="opacity:.55">Step {i+1}</div><div class="nm" style="margin:8px 0 10px;font-size:27px">{a}</div><p style="font-size:18px;line-height:1.5;opacity:.85">{b}</p></div>' for i,(a,b) in enumerate(steps))

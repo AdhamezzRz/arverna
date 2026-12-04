@@ -38,9 +38,30 @@ M.update({
 'grin':f'<path d="{A_GRIN}" {W}/><path d="M20 102 Q100 156 180 102" fill="none" stroke="#000" stroke-width="13"/>',
 })
 
+# third set: A and V combined, bold street style
+Z1='M8 176 L58 24 L98 24 L48 176 Z'; Z2='M58 24 L98 24 L148 176 L108 176 Z'; Z3='M108 176 L158 24 L198 24 L148 176 Z'
+def zig(f,x=''): return f'<g transform="translate(-3 0)"><path d="{Z1}" {f} {x}/><path d="{Z2}" {f} {x}/><path d="{Z3}" {f} {x}/><rect x="55" y="118" width="45" height="22" {f} {x}/></g>'
+L1='M10 176 L56 24 L90 24 L44 176 Z'; L2='M56 24 L90 24 L136 176 L102 176 Z'; L3='M102 176 L136 176 L182 24 L148 24 Z'
+CHEV='M8 176 L72 24 L128 24 L192 176 L136 176 L100 88 L64 176 Z'
+M.update({
+'avzig':zig(W),
+'avline':'<g transform="translate(97 100) scale(.93) translate(-100 -100)"><path d="M8 176 L58 24 L98 24 L128 115.2 L158 24 L198 24 L148 176 L108 176 L96.2 140 L59.8 140 L48 176 Z" fill="#000" stroke="#fff" stroke-width="15" stroke-linejoin="miter"/><path d="M8 176 L58 24 L98 24 L128 115.2 L158 24 L198 24 L148 176 L108 176 L96.2 140 L59.8 140 L48 176 Z" fill="#000"/><path d="M78 84.8 L88.9 118 L67.1 118 Z" fill="#fff"/></g>',
+'avmirror':f'<g transform="translate(100 57) scale(.54) translate(-100 -100)"><path fill-rule="evenodd" d="{A_FULL}" {W}/></g><g transform="translate(100 146) scale(.54 -.54) translate(-100 -100)"><path d="{CHEV}" {W}/></g>',
+'avfold':f'<g transform="translate(4 0)"><path d="{L1}" {W}/><path d="{L3}" {W}/><rect x="20" y="114" width="92" height="22" fill="#fff" stroke="#000" stroke-width="8"/><path d="{L2}" fill="#fff" stroke="#000" stroke-width="8"/></g>',
+'avhalf':f'<g transform="translate(4 0)"><path d="{L1}" {W}/><rect x="36" y="112" width="74" height="22" {W}/><path d="{L3}" {W}/><path d="M112.8 168 L153.9 32 L171.2 32 L130.1 168 Z" {K}/><path d="{L2}" {W}/></g>',
+'avblocks':f'<g transform="translate(2 0)"><path d="M4 176 L46 24 L72 24 L114 176 Z" {W}/><path d="M40 176 L78 176 L59 108 Z" {K}/><path d="M82 24 L192 24 L150 176 L124 176 Z" {W}/><path d="M118 24 L156 24 L137 92 Z" {K}/></g>',
+'avnest':f'<path d="{CHEV}" {W}/><path d="M85 146 L115 146 L100 176 Z" {W}/>',
+'avglitch':'<defs><clipPath id="g1"><rect x="-30" y="0" width="260" height="70"/></clipPath><clipPath id="g2"><rect x="-30" y="77" width="260" height="46"/></clipPath><clipPath id="g3"><rect x="-30" y="130" width="260" height="70"/></clipPath></defs>'
+           +f'<g clip-path="url(#g1)"><g transform="translate(-9 0)">{zig(W)}</g></g><g clip-path="url(#g2)">{zig(W)}</g><g clip-path="url(#g3)"><g transform="translate(9 0)">{zig(W)}</g></g>',
+'avtype':'<text x="100" y="140" text-anchor="middle" style="font-family:Archivo;font-weight:900;font-stretch:125%;font-size:112px;letter-spacing:-9px" fill="#fff">AV</text>',
+'avlow':'<text x="2" y="146" style="font-family:Archivo;font-weight:900;font-stretch:125%;font-size:106px;letter-spacing:-4px" fill="#fff">av</text><rect x="174" y="124" width="22" height="22" fill="#fff"/>',
+'avtile':f'<rect x="8" y="8" width="184" height="184" {W}/><g transform="translate(100 100) scale(.78) translate(-100 -100)">{zig(K)}</g>',
+'avbadge':f'<circle cx="100" cy="100" r="94" {W}/><g transform="translate(100 100) scale(.62) translate(-100 -100)">{zig(K)}</g>',
+})
+
 h='<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"><style>body{margin:0;background:transparent}svg{display:block;width:1200px;height:1200px}</style></head><body><span style="font-family:Archivo;font-weight:900;font-stretch:125%">A</span>'
 for k,v in M.items():
     svg=f'<svg id="m-{k}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><mask id="mk-{k}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#000"/>{v}</mask><rect width="200" height="200" fill="#fff" mask="url(#mk-{k})"/></svg>'
     h+=svg
-    if k not in('lower','arv','at'): open(os.path.join(SVGDIR,f'ARVERNA-A-{k}.svg'),'w').write(svg.replace('fill="#fff" mask=','fill="#1E1F1A" mask=').replace(f' id="m-{k}"',''))
+    if k not in('lower','arv','at','avtype','avlow'): open(os.path.join(SVGDIR,f'ARVERNA-A-{k}.svg'),'w').write(svg.replace('fill="#fff" mask=','fill="#1E1F1A" mask=').replace(f' id="m-{k}"',''))
 open(OUT,'w').write(h); print(len(M))
