@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000}
+#stage{width:1080px;height:1350px;position:relative;overflow:hidden;background:#F5F2EC;font-family:Archivo,sans-serif}
+#line{position:absolute;left:92px;top:560px;font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap;color:#2A2A28;letter-spacing:0;text-transform:lowercase}
+#cur{display:inline-block;width:.206em;height:.206em;background:#2A2A28;margin-left:.048em;transform-origin:50% 100%}
+#hero{position:absolute;inset:0;background:#2A2A28;display:none}
+#mark{position:absolute;left:50%;top:470px;width:620px;margin-left:-310px;transform-origin:50% 60%}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:17px}
+#sub{position:absolute;left:0;right:0;top:1150px;text-align:center;color:#F5F2EC}
+#sub img{width:250px;display:block;margin:0 auto 26px}
+</style></head><body><div id="stage">
+<div id="line"><span id="txt"></span><span id="cur"></span></div>
+<div id="hero"><svg id="mark" viewBox="0 0 1032 552" fill="#F5F2EC"><g transform="translate(0 540) scale(1 -1)"><path transform="translate(-30 0)" d="M270 -12Q219 -12 175.0 -5.0Q131 2 98.5 19.5Q66 37 48.0 67.5Q30 98 30 146Q30 209 63.5 245.5Q97 282 159.0 299.5Q221 317 306.5 322.0Q392 327 497 327V338Q497 365 483.0 381.5Q469 398 443.5 405.5Q418 413 383 413Q362 413 336.0 409.5Q310 406 291.0 396.5Q272 387 272 368V364H44Q43 368 43.0 370.5Q43 373 43 377Q43 424 82.5 461.0Q122 498 200.0 519.0Q278 540 392 540Q497 540 570.5 522.5Q644 505 682.5 467.0Q721 429 721 365V168Q721 152 729.0 140.5Q737 129 753 129H808V8Q790 1 755.5 -5.5Q721 -12 683 -12Q629 -12 595.0 -2.5Q561 7 543.0 23.0Q525 39 517 58H509Q480 37 444.5 21.0Q409 5 366.0 -3.5Q323 -12 270 -12ZM337 114Q352 114 378.0 117.5Q404 121 431.5 130.0Q459 139 478.0 154.0Q497 169 497 193V226Q410 226 355.5 217.5Q301 209 276.0 194.0Q251 179 251 158Q251 139 263.5 129.5Q276 120 296.0 117.0Q316 114 337 114Z"/><rect x="826" y="0" width="206" height="206"/></g></svg>
+<div id="sub"><img src="word-ivory.png"><div class="mono" style="opacity:.7">new look. same arverna.</div></div></div>
+</div><script>
+const W='arverna';
+const K=[1.0,1.2,1.36,1.58,1.72,1.91,2.15];            // key presses
+const B=[3.2,3.305,3.41,3.515,3.62,3.725];             // backspaces
+const LOCK=4.45, CUT=5.0, END=8.0;
+function fit(){const s=document.getElementById('txt'),l=document.getElementById('line');l.style.fontSize='100px';s.textContent=W;const w=l.getBoundingClientRect().width;const F=880/w*100;l.style.fontSize=F+'px';l.style.top=(690-F*0.62)+'px';s.textContent='';return F}
+function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
+function render(t){
+ const txt=document.getElementById('txt'),cur=document.getElementById('cur'),hero=document.getElementById('hero'),mark=document.getElementById('mark'),sub=document.getElementById('sub');
+ let n=K.filter(k=>t>=k).length - B.filter(b=>t>=b).length; txt.textContent=W.slice(0,n);
+ // cursor visibility
+ let on=true;
+ if(t<K[0]) on=(t%0.8)<0.45||t>0.8;
+ else if(t>K[6]+0.35&&t<B[0]-0.05) on=((t-K[6]-0.35)%0.8)>0.3;
+ else if(t>B[5]+0.3&&t<LOCK) on=!(t>4.08&&t<LOCK);
+ cur.style.opacity=on?1:0;
+ const p=ease((t-LOCK)/0.22); cur.style.transform=(t>=LOCK&&t<CUT)?`scale(${1.35-0.35*p})`:'none';
+ if(t>=CUT){hero.style.display='block';const e=ease((t-CUT)/0.4);mark.style.transform=`scale(${1.14-0.14*e})`;sub.style.opacity=ease((t-CUT-0.7)/0.5);sub.style.transform=`translateY(${14*(1-ease((t-CUT-0.7)/0.5))}px)`} else hero.style.display='none';
+}
+</script></body></html>
