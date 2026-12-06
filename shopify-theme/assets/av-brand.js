@@ -35,7 +35,13 @@
     var single = root.classList.contains('av-hero--single');
     var mq = matchMedia('(min-width:900px)');
     var cur = 0, pos = [];
-    function vis() { return (!single && mq.matches) ? 3 : 1; }
+    var count = root.querySelector('[data-av-count]');
+    function two(v) { return (v < 10 ? '0' : '') + v; }
+    function vis() { return single ? 1 : (mq.matches ? 3 : 2); }
+    function top() {
+      var t = root.getBoundingClientRect().top + (window.pageYOffset || 0);
+      if (t >= 0 && t < 280) root.style.setProperty('--av-top', Math.round(t) + 'px');
+    }
     function put(i, x, jump) {
       var s = slides[i];
       if (jump) s.classList.add('is-jump');
@@ -59,6 +65,7 @@
         b.classList.toggle('is-on', i === cur);
         if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
+      if (count) count.textContent = two(cur + 1) + ' / ' + two(n);
     }
     function layout() {
       var a = vis() === 3 ? 1 : 0;
@@ -82,7 +89,8 @@
       if (steps > 1) { cur = (k - dir + n) % n; layout(); }
       step(dir);
     }
-    layout();
+    top(); layout();
+    window.addEventListener('load', top);
 
     root.addEventListener('animationend', function (e) {
       if (e.animationName === 'av-prog' && e.target.parentNode && e.target.parentNode.classList.contains('is-on')) step(1);
@@ -125,8 +133,26 @@
   /* index: a picture follows the cursor */
   function index(root) {
     var peek = root.querySelector('.av-index__peek');
-    if (!peek || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var img = peek.querySelector('img'), rows = $$('.av-index__row', root);
+    var rows = $$('.av-index__row', root);
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      /* touch: the row nearest the middle of the screen is the one in focus */
+      var near = -1, fr = 0;
+      var pick = function () {
+        fr = 0;
+        var mid = window.innerHeight * 0.5, best = -1, bd = 1e9;
+        rows.forEach(function (r, i) {
+          var b = r.getBoundingClientRect(), c = Math.abs((b.top + b.bottom) / 2 - mid);
+          if (c < bd) { bd = c; best = i; }
+        });
+        if (best !== near) { near = best; rows.forEach(function (r, i) { r.classList.toggle('is-near', i === best); }); }
+      };
+      root.classList.add('is-live');
+      window.addEventListener('scroll', function () { if (!fr) fr = requestAnimationFrame(pick); }, { passive: true });
+      pick();
+      return;
+    }
+    if (!peek) return;
+    var img = peek.querySelector('img');
     var x = 0, y = 0, tx = 0, ty = 0, raf = 0, warm = false, placed = false;
     function tick() {
       x += (tx - x) * 0.2; y += (ty - y) * 0.2;
@@ -166,13 +192,17 @@
   /* long story short: scroll position drives the wordmark */
   function shortStory(root) {
     if (reduce) return;
-    var raf = 0;
+    var raf = 0, pin = root.querySelector('.av-short__pin'), manual = false;
     function upd() {
       raf = 0;
       var r = root.getBoundingClientRect(), total = r.height - window.innerHeight;
       if (total <= 0) { root.style.setProperty('--t', 1); return; }
       var t = Math.max(0, Math.min(1, -r.top / total));
       root.style.setProperty('--t', t.toFixed(3));
+      if (pin) {
+        if (!manual && t > 0.02 && t < 0.98 && Math.abs(pin.getBoundingClientRect().top) > 3) manual = true;
+        if (manual) pin.style.transform = 'translate3d(0,' + Math.round(t * total) + 'px,0)';
+      }
     }
     function ask() { if (!raf) raf = requestAnimationFrame(upd); }
     window.addEventListener('scroll', ask, { passive: true });
@@ -188,6 +218,8 @@
     canvas.width = W; canvas.height = H;
     var pal = { ivory: ['#F5F2EC', '#2A2A28'], grey: ['#DDDDDA', '#2A2A28'], ink: ['#2A2A28', '#F5F2EC'] };
     var bg = 'ivory';
+    var first = root.querySelector('.av-swatch[aria-pressed="true"]');
+    if (first && pal[first.getAttribute('data-bg')]) bg = first.getAttribute('data-bg');
     var site = (root.getAttribute('data-site') || '').toUpperCase(), handle = (root.getAttribute('data-handle') || '').toUpperCase();
     var club = (root.getAttribute('data-label') || '').toUpperCase();
     var grain = null;
@@ -269,7 +301,7 @@
       if (!canvas.toBlob) { cb(null); return; }
       canvas.toBlob(function (b) { cb(b); }, 'image/png');
     }
-    function name() { return 'a-' + (text().replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'arverna') + '.png'; }
+    function name() { return 'a-' + (text().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'arverna') + '.png'; }
 
     input.addEventListener('input', draw);
     $$('.av-chip', root).forEach(function (b) {
