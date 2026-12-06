@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>*{margin:0;padding:0}body{background:#000}canvas{display:block}</style>
+<script src="matter.min.js"></script></head><body><canvas id="c" width="1080" height="1350"></canvas>
+<img id="wm-ink" src="word-ink.png" style="display:none"><img id="wm-ivory" src="word-ivory.png" style="display:none">
+<script>
+// "It was always in there": a sentence is typed, every letter falls and piles up except one "a" and the full stop.
+// init(cfg) precomputes the whole film (layout, typing times, physics); draw(frame) paints one frame.
+const W=1080,H=1350,FPS=30,SUB=10;            // 10 physics steps per frame (300 Hz) so the pile does not sink into itself
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let S=null;
+function rnd(seed){let s=seed;return ()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+const eio=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+function font(px){ctx.font='900 '+px+'px Archivo';ctx.fontStretch='expanded';ctx.textBaseline='alphabetic'}
+function init(cfg){
+  const R=rnd(cfg.seed||7); const DOT=.206,GAP=.048;
+  // ---- font size: widest line fits cfg.width
+  font(100); let wmax=0;
+  function lineWidth(line,F){let x=0;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='.'){x+=(GAP+DOT)*F}else if(ch===' '){x+=(line[i-1]==='.'?.34:.27)*F}else{x+=ctx.measureText(ch).width*F/100}}return x}
+  for(const l of cfg.lines) wmax=Math.max(wmax,lineWidth(l,100));
+  const F=Math.min(cfg.maxF||190,(cfg.width||900)/wmax*100); const LH=F*(cfg.lh||1.02);
+  font(F);
+  const blockH=LH*(cfg.lines.length-1)+F*.56; const y0=(cfg.cy||640)-blockH/2+F*.54;   // first baseline
+  // ---- glyphs
+  const G=[]; let order=0;
+  cfg.lines.forEach((line,li)=>{let x=cfg.left||90; const by=y0+li*LH;
+    for(let i=0;i<line.length;i++){const ch=line[i];
+      if(ch==='.'){G.push({ch,li,i,dot:true,w:DOT*F,h:DOT*F,cx:x+GAP*F+DOT*F/2,cy:by-DOT*F/2,order:order++});x+=(GAP+DOT)*F}
+      else if(ch===' '){x+=(line[i-1]==='.'?.34:.27)*F;order++}
+      else{const m=ctx.measureText(ch);const w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+        G.push({ch,li,i,w,h,px:x,py:by,cx:x+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,cy:by+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,
+                ox:-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,oy:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,adv:m.width,order:order++});x+=m.width}}});
+  const KA=G.find(g=>g.li===cfg.keep[0]&&g.i===cfg.keep[1]); const KD=G.filter(g=>g.dot&&g.li===cfg.keep[0]&&g.i>cfg.keep[1])[0];
+  KA.keep=KD.keep=true;
+  // ---- typing times
+  let t=cfg.start||0.7; const total=order; const tt=[]; const speed=cfg.speed||(k=>0.085+0.07*R());
+  for(let k=0;k<total;k++){tt.push(t);t+=speed(k,total)}
+  G.forEach(g=>g.t=tt[g.order]); const tTyped=tt[total-1];
+  const tLock=tTyped+0.95, tDrop=tLock+0.5, tFree=tDrop+(cfg.settle||2.4), tSlide=tFree+0.25, tGrow=tSlide+0.75, tCard=tGrow+0.95, tEnd=tCard+2.3;
+  const N=Math.ceil(tEnd*FPS);
+  // ---- physics
+  const {Engine,Bodies,Body,Composite,Events}=Matter; const eng=Engine.create(); eng.gravity.y=1; eng.positionIterations=24; eng.velocityIterations=16;
+  const floor=Bodies.rectangle(W/2,H+60,W*3,120,{isStatic:true,friction:.9}), wl=Bodies.rectangle(-60,H/2-800,120,H*4,{isStatic:true}), wr=Bodies.rectangle(W+60,H/2-800,120,H*4,{isStatic:true});
+  Composite.add(eng.world,[floor,wl,wr]);
+  const kx=KA.cx,ky=KA.cy; let dmax=1;
+  G.forEach(g=>{
+    if(g.keep){const x0=g.cx-g.w/2,x1=g.cx+g.w/2,y0=g.cy-g.h/2,y1=g.cy+g.h/2;
+      g.body=Bodies.fromVertices(0,0,[{x:x0,y:y1},{x:x0,y:y0},{x:x0+g.w*.3,y:y0-g.w*.5},{x:x1,y:y0},{x:x1,y:y1}],{isStatic:true,friction:0,restitution:.05});
+      Body.setPosition(g.body,{x:g.body.position.x+x0-g.body.bounds.min.x,y:g.body.position.y+y1-g.body.bounds.max.y});}
+    else g.body=Bodies.rectangle(g.cx,g.cy,Math.max(4,g.w*.97),Math.max(4,g.h*.97),{isStatic:true,restitution:.12,friction:.7,frictionAir:.004,density:.002,slop:.01});
+    Composite.add(eng.world,g.body);
+    g.d=Math.hypot(g.cx-kx,g.cy-ky);dmax=Math.max(dmax,g.d)});
+  G.forEach(g=>{g.rel=g.keep?1e9:tDrop+(g.d/dmax)*(cfg.wave||.55)+R()*.06; g.fr=[]});
+  const hits=[]; let now=0;
+  Events.on(eng,'collisionStart',e=>{for(const p of e.pairs){const v=Math.hypot(p.bodyA.velocity.x-p.bodyB.velocity.x,p.bodyA.velocity.y-p.bodyB.velocity.y)*SUB/4;if(v>3)hits.push([+now.toFixed(3),+Math.min(1,v/22).toFixed(2)])}});
+  let freed=false,open=false;
+  for(let f=0;f<N;f++){
+    for(let s=0;s<SUB;s++){now=(f+s/SUB)/FPS;
+      if(now>=tDrop){
+        G.forEach(g=>{if(!g.keep&&!g.live&&now>=g.rel){g.live=true;Body.setStatic(g.body,false);Body.setVelocity(g.body,{x:(R()-.5)*2.4*4/SUB,y:-R()*1.5*4/SUB});Body.setAngularVelocity(g.body,(R()-.5)*.09*4/SUB)}});
+        if(!freed&&now>=tDrop+1.25){freed=true;Composite.remove(eng.world,[KA.body,KD.body])}
+        if(!open&&now>=tGrow){open=true;Composite.remove(eng.world,floor)}
+        Engine.update(eng,1000/(FPS*SUB));
+      }}
+    G.forEach(g=>g.fr.push([g.body.position.x,g.body.position.y,g.body.angle]));
+  }
+  // ---- hero geometry: a. is 620 px wide (same proportions as the logo file)
+  const Fh=620/1.032, hx=540-310-.03*Fh, hy=cfg.heroY||770;
+  S={cfg,G,F,KA,KD,tt,tTyped,total,tLock,tDrop,tFree,tSlide,tGrow,tCard,tEnd,N,Fh,hx,hy,R:rnd(99),lineOf:cfg.lines,y0,LH,DOT,GAP};
+  const keys=tt.map((t,k)=>+t.toFixed(3));
+  return {N,F:+F.toFixed(1),fps:FPS,events:{keys,lock:tLock,drop:tDrop,slide:(KD.cx-(KA.px+KA.adv+GAP*F+DOT*F/2))>2?tSlide:null,grow:tGrow,card:tCard,hits:hits.slice(0,900)},dur:N/FPS};
+}
+function label(txt,x,y,align,col,al){ctx.save();ctx.font='500 17px "IBM Plex Mono"';ctx.fontStretch='normal';ctx.letterSpacing='2.7px';ctx.textAlign=align;ctx.fillStyle=col;ctx.globalAlpha=al;ctx.fillText(txt.toUpperCase(),x,y);ctx.restore()}
+function draw(f,cover){
+  const {cfg,G,F,KA,KD,tt,tLock,tDrop,tSlide,tGrow,tCard,Fh,hx,hy,DOT,GAP}=S; const t=f/FPS; const ink=cfg.ink,bg=cfg.bg;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  // tiny shake when everything lets go
+  let sx=0,sy=0;const sh=t-tDrop;if(!cover&&sh>=0&&sh<.22){const a=7*(1-sh/.22);sx=Math.sin(sh*190)*a;sy=Math.cos(sh*230)*a}
+  ctx.translate(sx,sy);
+  label('Arverna',70,80,'left',ink,.5);label(cfg.tag||'New look',W-70,80,'right',ink,.5);
+  font(F);
+  // falling and typed letters
+  for(const g of G){ if(g.keep) continue; if(!cover&&t<g.t) continue;
+    const p=cover?[g.cx,g.cy,0]:g.fr[Math.min(f,g.fr.length-1)]; if(p[1]>H+300) continue;
+    ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(p[2]);ctx.fillStyle=cover?cfg.dim:ink;
+    if(g.dot)ctx.fillRect(-g.w/2,-g.h/2,g.w,g.h);else ctx.fillText(g.ch,g.ox,g.oy);ctx.restore()}
+  // the pair that stays
+  const slide=cover?0:eio((t-tSlide)/.42), grow=cover?0:eio((t-tGrow)/.85);
+  const k=1+(Fh/F-1)*grow, ax=KA.px+(hx-KA.px)*grow, ay=KA.py+(hy-KA.py)*grow;
+  const dotHome=KA.px+KA.adv+GAP*F, dotStart=KD.cx-DOT*F/2; const dx0=dotStart+(dotHome-dotStart)*slide;
+  ctx.fillStyle=ink;
+  if(cover||t>=KA.t){font(F*k);ctx.fillText('a',ax,ay);font(F)}
+  // the full stop that stays, and the typing cursor (the same square)
+  const sq=(X,Yb,s)=>ctx.fillRect(X,Yb-s,s,s); const cs=DOT*F;
+  if(cover) sq(dx0,KD.cy+cs/2,cs);
+  else{
+    let showKD=t>=KD.t; const u=t-S.tTyped;
+    if(u>=0&&t<tLock) showKD=u<.3||(u>.58&&u<.8)||u>.93;          // typing is done: the full stop blinks like a cursor
+    if(showKD){let pulse=1; if(t>=tLock&&t<tLock+.25)pulse=1.4-.4*eo((t-tLock)/.25);
+      const s=cs*k*pulse, X=t>=tGrow?ax+(KA.adv+GAP*F)*k:dx0, Yb=t>=tGrow?ay:KD.cy+cs/2; sq(X-(s-cs*k)/2,Yb,s)}
+    if(t<S.tTyped){ // cursor sits after the last typed glyph; hidden right after a full stop, which already looks like it
+      const prev=G.filter(g=>t>=g.t).slice(-1)[0];
+      if(!prev){ if((t%0.8)<0.45) sq(cfg.left||90,S.y0,cs) }
+      else if(!prev.dot){ const n=tt.filter(x=>t>=x).length; sq(prev.px+prev.adv+GAP*F+(n-1-prev.order)*.27*F,prev.py,cs) }
+    }
+  }
+  // end card
+  if(!cover&&t>=tCard){const a=eo((t-tCard)/.5);ctx.globalAlpha=a;const im=document.getElementById(cfg.wm);const w=250,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,540-w/2,1150+14*(1-a),w,h);
+    label(cfg.line||'New look. Same Arverna.',540,1150+h+44+14*(1-a),'center',ink,.7*a);ctx.globalAlpha=1}
+}
+</script></body></html>
