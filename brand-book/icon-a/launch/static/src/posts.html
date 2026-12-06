@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--ivory:#F5F2EC;--white:#FBFAF7;--lg:#DDDDDA;--grey:#C6C6C2;--stone:#9C9C98;--ink:#2A2A28}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;display:flex;flex-wrap:wrap;gap:20px}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Archivo,sans-serif;color:var(--ink)}
+.h{font-weight:900;font-stretch:125%;letter-spacing:-.012em;line-height:1}
+.m{font-family:"IBM Plex Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:17px}
+.lab{position:absolute;top:62px;opacity:.55}.lab.l{left:70px}.lab.r{right:70px}
+i.d{display:inline-block;width:.206em;height:.206em;background:currentColor;margin-left:.048em}
+/* paper grain so the flats do not look screen-perfect */
+.post::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+.post.dark::after{mix-blend-mode:screen;opacity:.42;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+
+/* 1 hello */
+#p1{background:var(--ivory)}
+#p1 .badge{position:absolute;left:120px;top:290px;width:840px;height:610px;background:var(--ink);border-radius:46px;transform:rotate(-5deg);box-shadow:0 46px 70px -18px rgba(42,42,40,.38),0 6px 14px rgba(42,42,40,.18)}
+#p1 .hello{position:absolute;left:0;right:0;top:34px;text-align:center;color:var(--ivory);font-size:112px}
+#p1 .mni{position:absolute;left:0;right:0;top:150px;text-align:center;color:var(--ivory);font-size:21px;letter-spacing:.3em;opacity:.9}
+#p1 .field{position:absolute;left:30px;right:30px;bottom:30px;top:206px;background:var(--white);border-radius:20px;display:flex;align-items:center;justify-content:center}
+#p1 .field .h{font-size:318px;margin-top:-64px;margin-left:10px}
+#p1 .foot{position:absolute;left:86px;bottom:150px;font-size:58px}
+#p1 .sub{position:absolute;left:90px;bottom:98px;opacity:.6}
+
+/* 2 long story short */
+#p2{background:var(--ink);color:var(--ivory)}
+#p2 .stair{position:absolute;left:82px;top:176px;font-size:137px;line-height:1.005;color:#575753}
+#p2 .stair b{font-weight:900;color:var(--ivory)}
+#p2 .say{position:absolute;right:86px;top:1048px;font-size:46px;text-align:right;line-height:1.08}
+#p2 .sub{position:absolute;left:90px;bottom:98px;opacity:.55}
+
+/* 3 the answer */
+#p3{background:var(--lg)}
+#p3 .q{position:absolute;left:84px;top:168px;font-size:90px;line-height:.99;width:940px}
+#p3 .opts{position:absolute;left:84px;top:548px}
+#p3 .o{display:flex;align-items:baseline;height:146px;color:#ADADA9}
+#p3 .o .h{font-size:104px;width:262px}
+#p3 .o .m{font-size:22px;letter-spacing:.12em;color:#8E8E8A}
+#p3 .o.yes{color:var(--ink)}#p3 .o.yes .m{color:var(--ink);font-weight:600}
+#p3 svg{position:absolute;left:8px;top:506px;overflow:visible}
+#p3 .foot{position:absolute;left:84px;bottom:150px;font-size:50px}
+#p3 .sub{position:absolute;left:88px;bottom:98px;opacity:.6}
+
+/* 4 alphabet */
+#p4{background:var(--ivory)}
+#p4 .abc{position:absolute;left:82px;top:166px;width:960px;font-size:150px;line-height:1.02;color:#E0DCD2;word-spacing:.06em}
+#p4 .abc b{font-weight:900;color:var(--ink)}
+#p4 .foot{position:absolute;left:86px;bottom:150px;font-size:58px}
+#p4 .sub{position:absolute;left:90px;bottom:98px;opacity:.6}
+
+/* 5 receipt */
+#p5{background:var(--ink);color:var(--ivory)}
+#p5 .wrap{position:absolute;left:192px;top:132px;width:696px;transform:rotate(2.6deg);filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+#p5 .paper{background:var(--white);color:var(--ink);padding:74px 54px 66px;font-family:"IBM Plex Mono",monospace;font-size:22.5px;line-height:1.52;text-transform:uppercase;letter-spacing:.06em}
+#p5 .paper img{display:block;width:290px;margin:0 auto 16px}
+#p5 .c{text-align:center}
+#p5 hr{border:0;border-top:2px dashed var(--ink);margin:20px 0;opacity:.7}
+#p5 .row{display:flex;align-items:baseline;gap:10px}
+#p5 .row u{flex:1;border-bottom:2px dotted rgba(42,42,40,.45);text-decoration:none;transform:translateY(-5px)}
+#p5 .tot{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;font-size:26px;margin:4px 0 -6px}
+#p5 .tot .h{font-size:190px;text-transform:none;letter-spacing:-.012em;line-height:.9}
+#p5 .bar{display:flex;height:84px;margin:30px 34px 12px;align-items:stretch}
+#p5 .bar s{background:var(--ink);display:block}
+#p5 .small{font-size:16.5px;letter-spacing:.14em}
+
+/* 6 hard to miss */
+#p6{background:var(--lg)}
+#p6 .big{position:absolute;left:-322px;top:0;font-size:1270px;line-height:1;white-space:nowrap}
+#p6 .say{position:absolute;left:84px;top:160px;font-size:76px;line-height:1}
+#p6 .sub{position:absolute;left:88px;top:258px;opacity:.6}
+</style></head><body>
+
+<div class="post" id="p1"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="badge"><div class="hello h">hello</div><div class="mni m">my name is</div><div class="field"><span class="h" data-dots>a.</span></div></div>
+ <div class="foot h" data-dots>arverna has a new icon.</div><div class="sub m">New look. Same Arverna.</div></div>
+
+<div class="post dark" id="p2"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="stair h" data-dots>arverna.<br>arvern.<br>arver.<br>arve.<br>arv.<br>ar.<br><b>a.</b></div>
+ <div class="say h" data-dots>long story<br>short.</div><div class="sub m">New look. Same Arverna.</div></div>
+
+<div class="post" id="p3"><span class="m lab l">Arverna</span><span class="m lab r">Question 01</span>
+ <div class="q h">what are you wearing tonight?</div>
+ <svg width="274" height="191" viewBox="0 0 330 230"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter></defs>
+  <path filter="url(#rough)" d="M58 128 C36 62 104 16 178 18 C258 20 314 62 304 122 C294 184 214 214 140 206 C70 198 22 160 44 102 C56 70 90 44 128 34" fill="none" stroke="#2A2A28" stroke-width="9" stroke-linecap="round"/></svg>
+ <div class="opts">
+  <div class="o yes"><span class="h" data-dots>a.</span><span class="m">Arverna.</span></div>
+  <div class="o"><span class="h" data-dots>b.</span><span class="m">The same thing as last time.</span></div>
+  <div class="o"><span class="h" data-dots>c.</span><span class="m">I have nothing to wear.</span></div>
+  <div class="o"><span class="h" data-dots>d.</span><span class="m">I'm not going.</span></div>
+ </div>
+ <div class="foot h" data-dots>the answer is always a.</div><div class="sub m">New look. Same Arverna.</div></div>
+
+<div class="post" id="p4"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="abc h" data-dots><b>a.</b> b c d e f g h i j k l m n o p q r s t u v w x y z</div>
+ <div class="foot h" data-dots>it all starts with a.</div><div class="sub m">New look. Same Arverna.</div></div>
+
+<div class="post dark" id="p5"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="wrap"><div class="paper">
+  <img src="word-ink.png"><div class="c small">Hebron &nbsp;·&nbsp; arvernaps.com</div>
+  <hr><div class="row"><span>Order no.</span><u></u><span>0001</span></div><div class="row"><span>Item</span><u></u><span>New look</span></div><hr>
+  <div class="row"><span>1 × Wordmark</span><u></u><span>Kept</span></div>
+  <div class="row"><span>7 × Letters</span><u></u><span>A R V E R N A</span></div>
+  <div class="row"><span>6 × Letters</span><u></u><span>Returned</span></div>
+  <div class="row"><span>1 × Full stop</span><u></u><span>Added</span></div>
+  <hr><div class="tot"><span>Total</span><span class="h" data-dots>a.</span></div><hr>
+  <div class="row"><span>Paid</span><u></u><span>In full stop</span></div><hr><div class="c">New look. Same Arverna.</div><div class="c">Thank you. Come again.</div>
+  <div class="bar" id="bar"></div><div class="c small">A 0001 2026 A</div>
+ </div></div></div>
+
+<div class="post" id="p6"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="say h" data-dots>hard to miss.</div><div class="sub m">Arverna has a new icon.</div>
+ <div class="big h" data-dots>a.</div></div>
+
+<script>
+document.querySelectorAll('[data-dots]').forEach(e=>{e.innerHTML=e.innerHTML.replace(/\./g,'<i class="d"></i>')});
+// receipt: torn zigzag top and bottom, and a barcode
+(function(){const p=document.querySelector('#p5 .paper');const w=p.offsetWidth,h=p.offsetHeight,n=33,z=12;let a=[];
+ for(let i=0;i<=n;i++)a.push((i*w/n)+'px '+(i%2?0:z)+'px');for(let i=n;i>=0;i--)a.push((i*w/n)+'px '+(h-(i%2?0:z))+'px');p.style.clipPath='polygon('+a.join(',')+')';
+ let s=7,r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};const b=document.getElementById('bar');let html='';
+ for(let i=0;i<46;i++){html+='<s style="width:'+(2+Math.floor(r()*4)*2)+'px;margin-right:'+(3+Math.floor(r()*3)*2)+'px"></s>'}b.innerHTML=html;b.style.justifyContent='center'})();
+</script></body></html>
