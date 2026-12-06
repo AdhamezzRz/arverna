@@ -71,6 +71,28 @@ i.d{display:inline-block;width:.206em;height:.206em;background:currentColor;marg
 #p6 .big{position:absolute;left:-322px;top:0;font-size:1270px;line-height:1;white-space:nowrap}
 #p6 .say{position:absolute;left:84px;top:160px;font-size:76px;line-height:1}
 #p6 .sub{position:absolute;left:88px;top:258px;opacity:.6}
+
+/* photo posts: real product photos from the store, the icon doubles as the article "a" */
+.ph{background:#222;color:var(--ivory)}
+.ph img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,18,17,.86) 0,rgba(18,18,17,.6) 17%,rgba(18,18,17,0) 44%),linear-gradient(to bottom,rgba(18,18,17,.42) 0,rgba(18,18,17,0) 15%)}
+.ph .lab{opacity:.9}
+.ph .cap{position:absolute;left:84px;bottom:146px;font-size:70px;line-height:1.02;width:930px}
+.ph .sub{position:absolute;left:88px;bottom:96px;opacity:.82}
+/* packshot trios */
+.trio{background:#EBEBEB}
+.trio .cap{position:absolute;left:84px;top:150px;font-size:70px;line-height:1.02;width:930px}
+.trio .cols{position:absolute;left:0;top:318px;display:flex}
+.trio .cols div{width:360px;height:860px;overflow:hidden;position:relative}
+.trio .cols img{position:absolute;left:-108px;top:-6px;width:576px;mix-blend-mode:darken}
+.trio .names{position:absolute;left:0;right:0;top:1150px;display:flex}
+.trio .names span{width:360px;text-align:center;opacity:.6}
+.trio .sub{position:absolute;left:88px;bottom:96px;opacity:.6}
+.trio .sub.r{left:auto;right:88px}
+#p15{background:var(--ink);color:var(--ivory)}
+#p15 .big{position:absolute;left:-322px;top:0;font-size:1270px;line-height:1;white-space:nowrap}
+#p15 .say{position:absolute;left:84px;top:160px;font-size:76px;line-height:1}
+#p15 .sub{position:absolute;left:88px;top:258px;opacity:.6}
 </style></head><body>
 
 <div class="post" id="p1"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
@@ -111,6 +133,29 @@ i.d{display:inline-block;width:.206em;height:.206em;background:currentColor;marg
  </div></div></div>
 
 <div class="post" id="p6"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
+ <div class="say h" data-dots>hard to miss.</div><div class="sub m">Arverna has a new icon.</div>
+ <div class="big h" data-dots>a.</div></div>
+<div class="post ph" id="p7"><img class="bg" src="img/045_0.jpg" style="object-position:50% 30%"><div class="shade"></div><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. jacket you<br>won't take off.</div><div class="sub m">Arverna Signature Leather Jacket</div></div>
+<div class="post trio" id="p8"><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. pair for<br>every mood.</div>
+ <div class="cols"><div><img src="img/002_0.jpg"></div><div><img src="img/003_0.jpg"></div><div><img src="img/004_0.jpg"></div></div>
+ <div class="names"><span class="m">Khaki</span><span class="m">Brown</span><span class="m">Olive</span></div>
+ <div class="sub m">Vintage Belted Wide Leg Jeans</div><div class="sub m r">3 colours</div></div>
+<div class="post ph" id="p9"><img class="bg" src="img/009_0.jpg" style="object-position:50% 40%"><div class="shade"></div><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. whole outfit<br>in one piece.</div><div class="sub m">Alessia Black Utility Jumpsuit</div></div>
+<div class="post ph" id="p10"><img class="bg" src="img/061_1.jpg" style="object-position:50% 60%"><div class="shade"></div><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. coat that<br>walks in first.</div><div class="sub m">Camille Beige Sculpted Collar Coat</div></div>
+<div class="post trio" id="p11"><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. coat.<br>three ways.</div>
+ <div class="cols"><div><img src="img/059_0.jpg"></div><div><img src="img/060_1.jpg"></div><div><img src="img/061_3.jpg"></div></div>
+ <div class="names"><span class="m">Black</span><span class="m">Gray</span><span class="m">Beige</span></div>
+ <div class="sub m">Camille Sculpted Collar Coat</div><div class="sub m r">3 colours</div></div>
+<div class="post ph" id="p12"><img class="bg" src="img/057_1.jpg" style="object-position:50% 50%"><div class="shade"></div><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. set for going<br>nowhere fast.</div><div class="sub m">Turbo 10 Oversized Racing Tracksuit</div></div>
+<div class="post ph" id="p13"><img class="bg" src="img/016_0.jpg" style="object-position:50% 30%"><div class="shade"></div><span class="m lab l">Arverna</span><span class="m lab r">New in</span>
+ <div class="cap h" data-dots>a. pair that goes<br>with everything.</div><div class="sub m">Avery Washed Black Wide-Leg Jeans</div></div>
+<div class="post dark" id="p15"><span class="m lab l">Arverna</span><span class="m lab r">New icon</span>
  <div class="say h" data-dots>hard to miss.</div><div class="sub m">Arverna has a new icon.</div>
  <div class="big h" data-dots>a.</div></div>
 
