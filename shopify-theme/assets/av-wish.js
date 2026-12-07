@@ -184,7 +184,7 @@
     t.innerHTML = '<span class="av-toast__m">' + esc(msg) + '<i class="av-dot"></i></span>' + (withLink ? '<button type="button" class="av-toast__b" data-av-wish-open>view list</button>' : '');
     t.classList.add('is-on');
     clearTimeout(toastT);
-    toastT = setTimeout(function () { t.classList.remove('is-on'); }, 2800);
+    toastT = setTimeout(function () { t.classList.remove('is-on'); }, withLink ? 5200 : 2800);
   }
 
   /* ---- the list ---- */
