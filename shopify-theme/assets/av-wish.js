@@ -171,6 +171,9 @@
     cart.parentNode.insertBefore(li, cart);
   }
 
+  /* Shopify's preview bar sits over the bottom of the screen; keep clear of it */
+  function pbar() { d.documentElement.style.setProperty('--av-pbar', (d.getElementById('PBarNextFrame') ? 64 : 0) + 'px'); }
+
   /* ---- toast ---- */
   function toast(msg, withLink) {
     var t = d.querySelector('.av-toast');
@@ -182,6 +185,7 @@
       d.body.appendChild(t);
     }
     t.innerHTML = '<span class="av-toast__m">' + esc(msg) + '<i class="av-dot"></i></span>' + (withLink ? '<button type="button" class="av-toast__b" data-av-wish-open>view list</button>' : '');
+    pbar();
     t.classList.add('is-on');
     clearTimeout(toastT);
     toastT = setTimeout(function () { t.classList.remove('is-on'); }, withLink ? 5200 : 2800);
@@ -211,8 +215,7 @@
     if (!panel) build();
     shared = list && list.length ? list : null;
     lastFocus = d.activeElement;
-    var bar = d.getElementById('PBarNextFrame');
-    d.documentElement.style.setProperty('--av-pbar', (bar ? 64 : 0) + 'px');
+    pbar();
     panel.hidden = false;
     d.documentElement.classList.add('av-wl-on');
     render();
