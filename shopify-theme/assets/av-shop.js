@@ -282,9 +282,9 @@
       '<div><a class="av-bag__name" href="' + esc(item.url) + '">' + esc(item.product_title || item.title) + '</a>' +
       '<p class="av-m av-bag__opt">' + (opts || '&nbsp;') + '</p><p class="av-m av-bag__price">' + esc(money(item.final_price || item.price)) + (item.quantity > 1 ? ' &times; ' + item.quantity : '') + '</p></div></article>' +
       meter(sub, prev) +
-      '<div class="av-bag__sum"><p class="av-m">subtotal</p><p class="av-bag__total">' + esc(money(sub)) + '</p></div>' +
       '<div class="av-recs" data-recs hidden><p class="av-m av-recs__t">pairs well with</p><div class="av-recs__row" data-row></div></div>';
     bag.querySelector('[data-foot]').innerHTML =
+      '<div class="av-bag__sum"><p class="av-m">subtotal</p><p class="av-bag__total">' + esc(money(sub)) + '</p></div>' +
       '<a class="av-btn av-bag__go" href="' + ROOT + 'checkout">checkout</a>' +
       '<a class="av-btn av-btn--line av-bag__view" href="' + ROOT + 'cart">view bag</a>' +
       '<button type="button" class="av-m av-bag__more" data-av-bag-close>keep looking</button>';
@@ -307,7 +307,7 @@
   }
   function recs(pid) {
     if (!pid) return;
-    fetch(ROOT + 'recommendations/products.json?product_id=' + encodeURIComponent(pid) + '&limit=6&intent=related', { headers: { Accept: 'application/json' } })
+    fetch(ROOT + 'recommendations/products.json?product_id=' + encodeURIComponent(pid) + '&limit=6', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var ps = j && j.products ? j.products.filter(function (p) { return p.id !== pid && p.available; }).slice(0, 6) : [];
