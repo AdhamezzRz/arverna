@@ -42,14 +42,60 @@
   }
 
   /* ---- the heart: drawn from the same square as the full stop ---- */
+  /* every pixel is a full stop: a square with a hairline gap, so the heart reads as dot matrix */
   function heart() {
-    var s = '<svg class="av-heart" viewBox="0 0 7 6" width="21" height="18" aria-hidden="true" focusable="false" shape-rendering="crispEdges">', k = 0, x, y;
+    var s = '<svg class="av-heart" viewBox="0 0 7 6" width="24" height="21" aria-hidden="true" focusable="false">', x, y, k;
     for (y = 0; y < 6; y++) for (x = 0; x < 7; x++) {
-      if (LINE[y].charAt(x) === '1') s += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
-      else if (FULL[y].charAt(x) === '1') s += '<rect class="av-heart__in" style="--k:' + (k++) + '" x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      k = (5 - y) * 2 + Math.abs(x - 3);
+      if (LINE[y].charAt(x) === '1') s += '<rect class="av-heart__o" style="--k:' + k + '" x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
+      else if (FULL[y].charAt(x) === '1') s += '<rect class="av-heart__in" style="--k:' + k + '" x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
     }
     return s + '</svg>';
   }
+
+  /* motion helpers, shared with the bag (av-shop.js) */
+  var calm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(el) {
+    if (calm || !el) return;
+    var r = el.getBoundingClientRect(), b = d.createElement('span'), i, html = '';
+    b.className = 'av-burst';
+    b.setAttribute('aria-hidden', 'true');
+    b.style.left = (r.left + r.width / 2) + 'px';
+    b.style.top = (r.top + r.height / 2) + 'px';
+    for (i = 0; i < 10; i++) html += '<i style="--a:' + (i * 36 + 8) + 'deg;--r:' + (26 + (i % 3) * 9) + 'px;--s:' + (i % 2 ? 4 : 6) + 'px"></i>';
+    b.innerHTML = html;
+    d.body.appendChild(b);
+    setTimeout(function () { b.remove(); }, 900);
+  }
+  function fly(src, from, to, done) {
+    var tr = to && to.getBoundingClientRect();
+    if (calm || !src || !from || !tr || !tr.width || !w.Element.prototype.animate) { if (done) done(); return; }
+    var g = d.createElement('div'), size = Math.min(from.width, from.height, 140);
+    g.className = 'av-fly';
+    g.setAttribute('aria-hidden', 'true');
+    g.style.cssText = 'left:' + (from.left + from.width / 2 - size / 2) + 'px;top:' + (from.top + from.height / 2 - size / 2) + 'px;width:' + size + 'px;height:' + size + 'px;background-image:url("' + String(src).replace(/"/g, '') + '")';
+    d.body.appendChild(g);
+    var dx = tr.left + tr.width / 2 - (from.left + from.width / 2), dy = tr.top + tr.height / 2 - (from.top + from.height / 2), sc = 10 / size;
+    var a = g.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(' + (sc + (1 - sc) * 0.45) + ')', opacity: 1, offset: 0.45 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')', opacity: 0.9 }
+    ], { duration: 720, easing: 'cubic-bezier(.5,0,.3,1)' });
+    a.onfinish = function () {
+      g.remove();
+      to.classList.remove('is-bump');
+      void to.offsetWidth;
+      to.classList.add('is-bump');
+      if (done) done();
+    };
+  }
+  function picOf(el) {
+    var box = el && el.closest && (el.closest('product-card') || el.closest('.av-wl__it'));
+    var im = box ? box.querySelector('img') : d.querySelector('.main-product__media img, .main-product img, main img');
+    if (!im) return null;
+    return { src: im.currentSrc || im.src || im.getAttribute('data-src'), rect: (box ? im : im).getBoundingClientRect() };
+  }
+  w.AVMotion = { burst: burst, fly: fly, picOf: picOf };
 
   /* ---- reporting ---- */
   function track(kind, it, src) {
@@ -112,6 +158,9 @@
       btn.classList.remove('is-pop');
       void btn.offsetWidth;
       btn.classList.add('is-pop');
+      burst(btn);
+      var nav = d.querySelector('.av-wish-nav__b'), pic = picOf(btn);
+      if (nav && pic && src !== 'shared') fly(pic.src, pic.rect, nav);
     }
   }
   function paint(b) {
@@ -157,10 +206,12 @@
   }
   function productPage() {
     var t = d.querySelector('.main-product__title'), h = handleOf(location.pathname);
-    if (!t || !h || d.querySelector('.av-wish--pdp')) return;
+    if (!t || !h || d.querySelector('.av-wish--pdp,.av-wish--buy')) return;
     var meta = w.ShopifyAnalytics && w.ShopifyAnalytics.meta && w.ShopifyAnalytics.meta.product;
-    var b = mkBtn({ h: h, id: meta && meta.id, t: (t.textContent || '').trim() }, 'av-wish--pdp', 'product');
-    t.parentNode.insertBefore(b, t.nextSibling);
+    var row = d.querySelector('.main-product__form-buttons--addtocart');
+    var b = mkBtn({ h: h, id: meta && meta.id, t: (t.textContent || '').trim() }, row ? 'av-wish--buy' : 'av-wish--pdp', 'product');
+    if (row) { row.classList.add('av-buyrow'); row.appendChild(b); }
+    else t.parentNode.insertBefore(b, t.nextSibling);
   }
   function nav() {
     var cart = d.querySelector('.header__utils__item--cart');
