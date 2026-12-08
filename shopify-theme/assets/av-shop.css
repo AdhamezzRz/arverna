@@ -14,6 +14,7 @@
   .av-burger rect{transition:transform .5s var(--av-ease);transition-delay:calc(var(--k)*14ms)}
 }
 summary.menu-drawer-icon>span{display:flex;align-items:center;justify-content:center}
+html body .menu-drawer-container summary.menu-drawer-icon .av-burger{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important}
 .header__utils .av-meicon,.header__utils .av-bagicon{width:24px;height:auto}
 
 /* the count on the bag: a full stop with a number in it */
