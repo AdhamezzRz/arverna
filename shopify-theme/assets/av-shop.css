@@ -70,6 +70,9 @@ body .main-product__selector .main-product__form-group{display:flex;flex-wrap:wr
 html body .main-product__form-option{margin:0}
 html body .main-product__form-option label{display:flex;line-height:1;align-items:center;justify-content:center;width:auto;min-width:54px;height:50px;margin:0;padding:0 14px;border:2px solid var(--av-ink);border-radius:0;background:transparent;color:var(--av-ink);font-family:var(--av-mono);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;box-shadow:none;cursor:pointer;transition:background-color .2s var(--av-ease),color .2s var(--av-ease)}
 html body .main-product__form-option input:checked+label{background:var(--av-ink);color:var(--av-ivory)}
+html body .main-product__form-option label{display:flex!important;align-items:center!important;justify-content:center!important;min-width:54px!important;height:50px!important;padding:0 14px!important;line-height:1!important;border:2px solid var(--av-ink)!important;border-radius:0!important;font-family:var(--av-mono)!important;font-size:13px!important;letter-spacing:.1em!important}
+html body .main-product__form-option input:checked+label{background:var(--av-ink)!important;color:var(--av-ivory)!important}
+html body .main-product__form-option input:disabled+label,html body .main-product__form-option input.disabled+label{border-color:var(--av-mid)!important;color:var(--av-stone)!important}
 html body .main-product__form-option input:focus-visible+label{outline:3px solid var(--av-ink);outline-offset:3px}
 html body .main-product__form-option input:disabled+label,html body .main-product__form-option input.disabled+label{color:var(--av-stone);border-color:var(--av-mid);background:linear-gradient(to top right,transparent calc(50% - 1px),var(--av-mid) calc(50% - 1px),var(--av-mid) calc(50% + 1px),transparent calc(50% + 1px))}
 body .main-product__form-quantity .quantity{height:58px;border:2px solid var(--av-ink);border-radius:0;background:transparent}
