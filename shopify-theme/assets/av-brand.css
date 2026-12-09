@@ -148,6 +148,8 @@ html:not(.av-js) .av-hero__dots,html:not(.av-js) .av-hero__count{display:none}
 .av-quiz__btn:active{transform:scale(.98)}
 .av-quiz__let{position:relative;display:inline-block;font-size:clamp(50px,6.6vw,100px);min-width:1.45em}
 .av-quiz__let .n{display:none}
+.av-quiz__let .av-lbl--in{font-size:.32em;vertical-align:.3em;margin:0}
+.av-quiz__opt:not(.is-picked) .av-quiz__ring{visibility:hidden}
 .av-quiz__txt{font-size:clamp(12px,1.1vw,15px)}
 .av-quiz__ring{position:absolute;left:-.3em;top:-.36em;width:1.9em;height:1.5em;overflow:visible;pointer-events:none}
 .av-quiz__ring path{fill:none;stroke:var(--av-ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000}
