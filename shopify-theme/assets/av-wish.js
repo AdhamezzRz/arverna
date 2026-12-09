@@ -235,7 +235,7 @@
       t.setAttribute('aria-live', 'polite');
       d.body.appendChild(t);
     }
-    t.innerHTML = '<span class="av-toast__m">' + esc(msg) + '<i class="av-dot"></i></span>' + (withLink ? '<button type="button" class="av-toast__b" data-av-wish-open>view list</button>' : '');
+    t.innerHTML = '<span class="av-toast__m">' + esc(msg) + '.</span>' + (withLink ? '<button type="button" class="av-toast__b" data-av-wish-open>view list</button>' : '');
     pbar();
     t.classList.add('is-on');
     clearTimeout(toastT);
@@ -316,10 +316,10 @@
   function render() {
     var items = shared ? shared.map(function (h) { return { h: h, t: '' }; }) : read();
     var n = items.length, body = panel.querySelector('[data-av-wl-body]'), foot = panel.querySelector('[data-av-wl-foot]');
-    panel.querySelector('[data-av-wl-title]').innerHTML = shared ? 'a<i class="av-dot"></i> list, sent to you<i class="av-dot"></i>' : 'a<i class="av-dot"></i> wishlist<i class="av-dot"></i>';
+    panel.querySelector('[data-av-wl-title]').innerHTML = shared ? 'a list, sent to you.' : 'your wishlist.';
     panel.querySelector('[data-av-wl-label]').textContent = (n < 10 ? '0' : '') + n + (n === 1 ? ' piece' : ' pieces') + (shared ? ' / from a friend' : ' / saved on this device');
     if (!n) {
-      body.innerHTML = '<div class="av-wl__empty"><p class="av-h av-wl__e1">nothing here yet<i class="av-dot"></i></p><p class="av-wl__e2">tap the heart on anything you like. it waits for you here.</p><a class="av-btn" href="' + ROOT + 'collections/shop-all">start with a.</a></div>';
+      body.innerHTML = '<div class="av-wl__empty"><p class="av-h av-wl__e1">nothing here yet.</p><p class="av-wl__e2">tap the heart on anything you like. it waits for you here.</p><a class="av-btn" href="' + ROOT + 'collections/shop-all">start with a.</a></div>';
       foot.innerHTML = '';
       return;
     }
@@ -332,7 +332,7 @@
     }
     foot.innerHTML = shared
       ? '<button type="button" class="av-btn" data-av-wl-all>save all</button><button type="button" class="av-btn av-btn--line" data-av-wl-mine>my list</button>'
-      : '<button type="button" class="av-btn" data-av-wl-share>send a. list</button><p class="av-m av-wl__hint">a link to your list, for a friend or for later.</p>';
+      : '<button type="button" class="av-btn" data-av-wl-share>send my list</button><p class="av-m av-wl__hint">a link to your list, for a friend or for later.</p>';
   }
   function addToBag(btn) {
     var id = btn.getAttribute('data-av-wl-add'), h = btn.getAttribute('data-h'), old = btn.textContent;
@@ -356,7 +356,7 @@
     if (!a.length) return;
     var url = location.origin + ROOT + '?a-list=' + a.slice(0, 30).map(function (x) { return encodeURIComponent(x.h); }).join(',');
     track('share', { h: '', t: a.length + ' pieces' }, 'list');
-    if (navigator.share) { navigator.share({ title: 'a. wishlist', text: 'my arverna wishlist', url: url }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: 'arverna wishlist', text: 'my arverna wishlist', url: url }).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () { toast('link copied', false); }, function () { w.prompt('Copy this link', url); });
     } else w.prompt('Copy this link', url);

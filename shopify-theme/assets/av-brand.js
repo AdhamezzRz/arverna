@@ -173,7 +173,7 @@
     });
   }
 
-  /* quiz: whatever you pick, the answer is a. */
+  /* quiz: whatever you pick, the answer is arverna */
   function quiz(root) {
     var opts = $$('.av-quiz__opt', root);
     opts.forEach(function (li) {
@@ -210,7 +210,7 @@
     upd();
   }
 
-  /* poster maker: write your own a. */
+  /* poster maker: make your own label */
   function maker(root) {
     var canvas = root.querySelector('canvas'), input = root.querySelector('input[type=text]');
     if (!canvas || !canvas.getContext || !input) return;
@@ -234,11 +234,12 @@
     function text() {
       var t = (input.value || input.getAttribute('placeholder') || '').toLowerCase();
       t = t.replace(/[<>]/g, '').replace(/\s+/g, ' ').replace(/^\s+|[.\s]+$/g, '');
-      return t.replace(/^a\.?\s+/, '');
+      return t.replace(/^(a\.|arverna)\s+/, '');
     }
     function tokens() {
-      var w = text().split(' ').filter(Boolean), out = [{ t: 'a', dot: true }];
-      w.forEach(function (s, i) { out.push({ t: s, dot: i === w.length - 1 }); });
+      var w = text().split(' ').filter(Boolean), out = [];
+      w.forEach(function (s, i) { out.push({ t: i === w.length - 1 ? s + '.' : s }); });
+      if (!out.length) out.push({ t: '.' });
       return out;
     }
     function fit(toks) {
@@ -270,6 +271,16 @@
       g.putImageData(im, 0, 0);
       return grain;
     }
+    function label(x, y, px, col) {
+      fontD(px); spacing((-0.01 * px) + 'px');
+      var a = ctx.measureText('ARVE').width, b = ctx.measureText('RNA').width, lw = px * 0.075, pv = px * 0.14, ph = px * 0.2, lh = px * 0.84;
+      var bw = Math.max(a, b) + ph * 2 + lw * 2, bh = lh * 2 + pv * 2 + lw * 2;
+      ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillRect(x, y, bw, lw); ctx.fillRect(x, y + bh - lw, bw, lw); ctx.fillRect(x, y, lw, bh); ctx.fillRect(x + bw - lw, y, lw, bh);
+      ctx.fillText('ARVE', x + lw + ph, y + lw + pv + px * 0.72);
+      ctx.fillText('RNA', x + lw + ph, y + lw + pv + lh + px * 0.72);
+      spacing('0px');
+    }
     function draw() {
       var c = pal[bg], toks = tokens(), f = fit(toks);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -277,7 +288,8 @@
       try { ctx.fillStyle = ctx.createPattern(noise(), 'repeat'); ctx.fillRect(0, 0, W, H); } catch (e) {}
       ctx.fillStyle = c[1]; ctx.textBaseline = 'alphabetic';
       fontM(25); spacing('3.5px');
-      ctx.textAlign = 'left'; ctx.fillText('ARVERNA.', M, M + 22);
+      label(M, M, 92, c[1]);
+      fontM(25); spacing('3.5px');
       ctx.textAlign = 'right'; ctx.fillText(club, W - M, M + 22);
       ctx.textAlign = 'left'; ctx.fillText(site, M, H - M);
       ctx.textAlign = 'right'; ctx.fillText(handle, W - M, H - M);
@@ -289,7 +301,6 @@
         var x = M;
         line.forEach(function (k) {
           ctx.fillText(k.t, x, y);
-          if (k.dot) { var tw = ctx.measureText(k.t).width; ctx.fillRect(x + tw + f.px * 0.048, y - sq, sq, sq); }
           x += k.w + f.sp;
         });
         y += lh;
@@ -301,7 +312,7 @@
       if (!canvas.toBlob) { cb(null); return; }
       canvas.toBlob(function (b) { cb(b); }, 'image/png');
     }
-    function name() { return 'a-' + (text().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'arverna') + '.png'; }
+    function name() { return 'arverna-' + (text().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'arverna') + '.png'; }
 
     input.addEventListener('input', draw);
     $$('.av-chip', root).forEach(function (b) {
@@ -332,7 +343,7 @@
           file(function (b) {
             if (!b) return;
             var f = new File([b], name(), { type: 'image/png' });
-            navigator.share({ files: [f], text: 'a. ' + text() + '. ' + handle.toLowerCase() }).catch(function () {});
+            navigator.share({ files: [f], text: text() + '. ' + handle.toLowerCase() }).catch(function () {});
           });
         });
       }

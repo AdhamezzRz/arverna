@@ -90,15 +90,15 @@
       }
     }
     var q = drawer.querySelector('.menu-drawer__search input[type="search"]');
-    if (q) q.setAttribute('placeholder', 'search a. jacket, a. dress');
+    if (q) q.setAttribute('placeholder', 'search jackets, dresses, sets');
     var utils = drawer.querySelector('.menu-drawer__utils');
     if (utils && !utils.querySelector('.av-mfoot')) {
       var ig = w.AV_IG ? '<a class="av-mfoot__l" href="' + esc(w.AV_IG) + '" target="_blank" rel="noopener">instagram<span>@arvernacom</span></a>' : '';
       utils.insertAdjacentHTML('beforeend',
         '<div class="av-mfoot"><button type="button" class="av-mfoot__l" data-av-wish-open>wishlist<span data-av-wish-count-m>00</span></button>' + ig + '</div>' +
-        '<p class="av-mline" aria-hidden="true"><span>everything starts with a. &nbsp;/&nbsp; everything starts with a. &nbsp;/&nbsp; everything starts with a. &nbsp;/&nbsp;</span><span>everything starts with a. &nbsp;/&nbsp; everything starts with a. &nbsp;/&nbsp; everything starts with a. &nbsp;/&nbsp;</span></p>');
+        '<p class="av-mline" aria-hidden="true"><span>read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span><span>read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span></p>');
     }
-    drawer.insertAdjacentHTML('beforeend', '<span class="av-mmark" aria-hidden="true">a<i></i></span>');
+    drawer.insertAdjacentHTML('beforeend', '<span class="av-mmark" aria-hidden="true"><span class="av-lbl"><span>ARVE</span><span>RNA</span></span></span>');
     var wc = function () {
       var el = drawer.querySelector('[data-av-wish-count-m]'), n2 = 0;
       try { n2 = (JSON.parse(localStorage.getItem('avWish') || '[]') || []).length; } catch (e) {}
@@ -246,7 +246,7 @@
     var n = 20, on = Math.min(n, Math.floor(sub / FREE * n)), was = Math.min(n, Math.floor((prev || 0) / FREE * n)), s = '', i;
     for (i = 0; i < n; i++) s += '<i class="' + (i < on ? 'is-on' : '') + (i >= was && i < on ? ' is-new' : '') + '" style="--k:' + Math.max(0, i - was) + '"></i>';
     var left = FREE - sub;
-    return '<div class="av-meter"><p class="av-m av-meter__t">' + (left > 0 ? esc(money(left)) + ' to free delivery' : 'free delivery is yours<i class="av-dot"></i>') + '</p><div class="av-meter__b" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.min(100, Math.round(sub / FREE * 100)) + '" aria-label="Progress to free delivery">' + s + '</div></div>';
+    return '<div class="av-meter"><p class="av-m av-meter__t">' + (left > 0 ? esc(money(left)) + ' to free delivery' : 'free delivery is yours.') + '</p><div class="av-meter__b" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.min(100, Math.round(sub / FREE * 100)) + '" aria-label="Progress to free delivery">' + s + '</div></div>';
   }
   function buildBag() {
     bag = d.createElement('div');
@@ -254,7 +254,7 @@
     bag.hidden = true;
     bag.innerHTML = '<section class="av-bag__sheet" role="dialog" aria-modal="true" aria-labelledby="AvBagT" tabindex="-1">' +
       '<header class="av-bag__top"><p class="av-m av-bag__label" data-label></p><button type="button" class="av-m av-bag__x" data-av-bag-close>close</button>' +
-      '<h2 class="av-h av-bag__t" id="AvBagT">in the bag<i class="av-dot"></i></h2></header>' +
+      '<h2 class="av-h av-bag__t" id="AvBagT">in the bag.</h2></header>' +
       '<div class="av-bag__body" data-body></div>' +
       '<footer class="av-bag__foot" data-foot></footer></section>';
     d.body.appendChild(bag);
@@ -332,7 +332,7 @@
       for (i = 0; i < inputs.length; i++) q += parseInt(inputs[i].value, 10) || 0;
       if (t && !t.getAttribute('data-av')) {
         t.setAttribute('data-av', '1');
-        t.innerHTML = '<span class="av-h av-cart__t">a<i class="av-dot"></i> bag<i class="av-dot"></i></span>';
+        t.innerHTML = '<span class="av-h av-cart__t">your bag.</span>';
       }
       if (t) {
         var lab = root.querySelector('.av-cart__n');
@@ -344,7 +344,7 @@
         note.setAttribute('data-av', '1');
         var bar = note.querySelector('[role="progressbar"]'), val = bar ? parseFloat(bar.getAttribute('aria-valuenow')) || 0 : 100;
         var left = note.querySelector('[data-price]'), txt = note.querySelector('.free-shipping-notification__text');
-        if (txt) txt.innerHTML = left ? esc(left.textContent.trim()) + ' to free delivery' : 'free delivery is yours<i class="av-dot"></i>';
+        if (txt) txt.innerHTML = left ? esc(left.textContent.trim()) + ' to free delivery' : 'free delivery is yours.';
         var on = Math.min(20, Math.floor(val / 5)), s = '';
         for (i = 0; i < 20; i++) s += '<i class="' + (i < on ? 'is-on' : '') + '" style="--k:' + i + '"></i>';
         var prog = note.querySelector('.free-shipping-notification__progress');

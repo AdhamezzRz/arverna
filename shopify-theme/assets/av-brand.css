@@ -11,7 +11,10 @@
 /* ---------- type primitives ---------- */
 .av-h{font-family:var(--av-display);font-weight:900;font-stretch:125%;letter-spacing:-.012em;line-height:1;text-transform:lowercase;margin:0;color:inherit}
 .av-m{font-family:var(--av-mono);font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;margin:0;color:inherit}
-.av-dot{display:inline-block;width:.206em;height:.206em;background:currentColor;margin-left:.048em;font-style:normal}
+.av-dot{font-style:normal}.av-dot::before{content:"."}
+.av-lbl{display:inline-flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;border:.075em solid currentColor;padding:.14em .2em .12em;font-family:var(--av-display);font-weight:900;font-stretch:125%;font-style:normal;line-height:.84;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.av-lbl>span{display:block}
+.av-lbl--in{font-size:.44em;vertical-align:.14em;margin-right:.08em}
 .av-w{display:inline-block}
 .av-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--av-ink);background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0;transition:background-color .2s var(--av-ease),color .2s var(--av-ease),transform .12s var(--av-ease)}
 .av-btn::after{content:"";width:8px;height:8px;background:currentColor;flex:none}
@@ -37,7 +40,7 @@ body .button,body .shopify-payment-button__button--unbranded,body .field__input,
 .av-word{display:flex;align-items:flex-end;justify-content:center;line-height:1;white-space:nowrap}
 .av-word span{display:block;flex:none;overflow:hidden;max-width:calc(var(--a)*1em)}
 .av-word svg{display:block;fill:currentColor}
-.av-word i{display:block;flex:none;width:.206em;height:.206em;margin:0 0 .02em .048em;background:currentColor}
+.av-word i{display:none}
 
 /* ---------- preloader: arverna. -> a. -> the full stop opens into the page ---------- */
 .av-pre{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:var(--av-ivory);color:var(--av-ink);overflow:hidden;pointer-events:none;font-size:clamp(46px,11vw,150px);
@@ -45,9 +48,10 @@ body .button,body .shopify-payment-button__button--unbranded,body .field__input,
   mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) calc(50% + .428em) calc(50% + .167em)/0 0 no-repeat;mask-composite:exclude;
   animation:av-pre-hole .95s cubic-bezier(.65,0,.35,1) 1.5s forwards,av-pre-out .2s linear 2.45s forwards}
 html.av-pre-on .av-pre{display:flex}
-.av-pre .av-word span{animation:av-pre-in .55s var(--av-ease) both;animation-delay:calc(var(--i)*40ms)}
-.av-pre .av-word span.x{animation:av-pre-in .55s var(--av-ease) both,av-pre-x .5s var(--av-ease-l) forwards;animation-delay:calc(var(--i)*40ms),calc(.85s + var(--j)*45ms)}
-.av-pre .av-word i{animation:av-pre-in .55s var(--av-ease) .3s both}
+.av-pre .av-lbl{font-size:1.2em;animation:av-stamp .75s var(--av-ease) .1s both}
+.av-pre .av-lbl>span{animation:av-pre-in .55s var(--av-ease) .3s both}
+.av-pre .av-lbl>span+span{animation-delay:.42s}
+@keyframes av-stamp{0%{opacity:0;transform:scale(1.22) rotate(-3deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes av-pre-in{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 @keyframes av-pre-x{to{max-width:0;opacity:0}}
 @keyframes av-pre-hole{to{-webkit-mask-size:100% 100%,150vmax 150vmax;mask-size:100% 100%,150vmax 150vmax}}
@@ -165,7 +169,10 @@ html.av-js .av-quiz.is-done .av-quiz__end{opacity:1;transform:none}
 .av-short{position:relative;height:230vh;background:var(--av-white);color:var(--av-ink)}
 .av-short__pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,36px);overflow:hidden;padding:0 var(--av-gut);text-align:center}
 .av-short .av-word{font-size:min(16.2vw,290px)}
-.av-short .av-word span.x{--k:clamp(0,calc((var(--t,0) - var(--s))*5.5),1);max-width:calc(var(--a)*1em*(1 - var(--k)))}
+.av-short__mk{display:grid;place-items:center}
+.av-short__mk>*{grid-area:1/1}
+.av-short .av-word{--k:clamp(0,calc((var(--t,0) - .18)*2.8),1);opacity:calc(1 - var(--k));transform:scale(calc(1 - var(--k)*.4));filter:blur(calc(var(--k)*6px))}
+.av-short .av-lbl{--k:clamp(0,calc((var(--t,0) - .36)*3),1);font-size:min(12.5vw,210px);opacity:var(--k);transform:scale(calc(1.3 - var(--k)*.3)) rotate(calc((1 - var(--k))*-4deg))}
 .av-short__cap{display:grid;justify-items:center}
 .av-short__a,.av-short__b{grid-area:1/1}
 .av-short__a{opacity:clamp(0,calc(1 - (var(--t,0) - .5)*8),1)}

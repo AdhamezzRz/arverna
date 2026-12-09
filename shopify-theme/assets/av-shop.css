@@ -47,8 +47,7 @@ html body .menu-drawer-container summary.menu-drawer-icon .av-burger{display:blo
 .av-mfoot__l:active{background:var(--av-ink);color:var(--av-ivory)}
 .av-mline{display:flex;margin:6px 0 0;overflow:hidden;white-space:nowrap;font-family:var(--av-mono);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--av-stone)}
 .av-mline span{flex:none;padding-right:8px}
-.av-mmark{position:absolute;right:-.06em;bottom:-.2em;z-index:0;display:flex;align-items:flex-end;font-family:var(--av-display);font-weight:900;font-stretch:125%;font-size:min(72vw,420px);line-height:1;color:var(--av-grey);pointer-events:none;user-select:none}
-.av-mmark i{display:block;width:.206em;height:.206em;margin:0 0 .16em .048em;background:currentColor}
+.av-mmark{position:absolute;right:-.18em;bottom:-.22em;z-index:0;display:block;font-size:min(27vw,190px);color:var(--av-grey);transform:rotate(-7deg);pointer-events:none;user-select:none}
 @media (prefers-reduced-motion:no-preference){
   .menu-drawer-container.menu-opening #menu-drawer .menu-drawer__menu>li,
   #menu-drawer details.menu-opening>.menu-drawer__submenu .menu-drawer__menu>li{animation:av-mi .62s var(--av-ease) backwards;animation-delay:calc(var(--i,1)*38ms + 60ms)}
