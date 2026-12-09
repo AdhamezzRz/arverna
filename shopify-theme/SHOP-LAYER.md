@@ -1,4 +1,4 @@
-# a. shop layer
+# ARVERNA shop layer
 
 These files sit on the preview theme "ARVERNA a. rebrand (preview)" (190786044224). They load from `layout/theme.liquid` just after `av-wish.js`.
 
@@ -21,3 +21,14 @@ The checkout can't be themed from code on the Grow plan, so set these in the edi
 
 ## Safe to remove
 Delete the three `av-shop` lines in `layout/theme.liquid` and the theme goes back to the wishlist-only state.
+
+## The mark: the ARVERNA label
+The "a." mark was retired because it clashed with another brand. Its replacement is the label: ARVE over RNA, stacked in a box (`snippets/av-label.liquid`, styles `.av-lbl` in `assets/av-brand.css`).
+- **Full size:** the loading screen, the end of "long story short", the menu watermark and the top of the poster maker.
+- **Inline** (`render 'av-label', inline: true`): where "a." used to start a phrase. The hero, the shop index, the quiz answer and the poster field use it.
+- **Copy:** no "a." phrases and no square full stops.
+  - Index title: "it's all on the label."
+  - Quiz: "the answer is always arverna."
+  - "Long story short" ends with "it was on the label all along."
+  - Club: "the label club." and "join the list."
+  - Cart: "your bag."
