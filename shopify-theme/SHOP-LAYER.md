@@ -5,7 +5,7 @@ These files sit on the preview theme "ARVERNA a. rebrand (preview)" (19078604422
 | File | What it does |
 |---|---|
 | `assets/av-wish.js` / `.css` | Wishlist: a dot-matrix heart that fills square by square, a burst of squares, and the product photo flying into the header heart. The heart also sits beside the add-to-bag button. |
-| `assets/av-shop.js` / `.css` | Pixel bag, account and burger icons. Numbered menu with a marquee, a big `a.` watermark and wishlist/instagram tiles. Square size chips. An "add to bag" button with a 12-square loader. A sticky buy bar. A bag sheet with a free-delivery meter, "pairs well with" picks and a subtotal. The cart page restyled as "a. bag." |
+| `assets/av-shop.js` / `.css` | Pixel bag, account and burger icons. Numbered menu with a marquee, a tilted label watermark and wishlist/instagram tiles. Square size chips. An "add to bag" button with a 12-square loader. A sticky buy bar. A bag sheet with a free-delivery meter, "pairs well with" picks and a subtotal. The cart page restyled as "your bag." |
 
 ## Settings it reads
 - `settings.enable_free_shipping_notification` and `settings.free_shipping_threshold_value` (in cents) feed `window.AV_FREE`, which drives the meter.
