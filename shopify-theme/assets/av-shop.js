@@ -90,7 +90,7 @@
       }
     }
     var q = drawer.querySelector('.menu-drawer__search input[type="search"]');
-    if (q) q.setAttribute('placeholder', 'search jackets, dresses, sets');
+    if (q) q.setAttribute('placeholder', 'search jackets, dresses');
     var utils = drawer.querySelector('.menu-drawer__utils');
     if (utils && !utils.querySelector('.av-mfoot')) {
       var ig = w.AV_IG ? '<a class="av-mfoot__l" href="' + esc(w.AV_IG) + '" target="_blank" rel="noopener">instagram<span>@arvernacom</span></a>' : '';
