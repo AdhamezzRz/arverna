@@ -1,0 +1,107 @@
+{%- comment -%}
+  ARVERNA reel: the hero as a stories-style video reel.
+  Tap right for the next clip, tap left for the last, hold to pause, swipe to move, double-tap to save the piece.
+  Every cut opens out of the label. Styles: assets/av-reel.css. Behaviour: assets/av-reel.js.
+{%- endcomment -%}
+{{ 'av-reel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'av-reel.js' | asset_url }}" defer="defer"></script>
+{%- assign n = section.blocks.size -%}
+{%- if n > 0 -%}
+<section class="av-reel" data-av-reel aria-roledescription="carousel" aria-label="{{ section.settings.label | escape }}">
+  <div class="av-reel__deck">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign v = block.settings.video
+        assign p = block.settings.product
+        assign url = block.settings.link | default: p.url | default: routes.all_products_collection_url
+        assign cta = block.settings.cta | default: section.settings.cta
+        assign words = block.settings.words | strip | split: ' '
+        assign src = ''
+        assign best = 99999
+        if v != blank
+          for s in v.sources
+            if s.mime_type == 'video/mp4'
+              assign dh = s.height | minus: 720 | abs
+              if dh < best
+                assign best = dh
+                assign src = s.url
+              endif
+            endif
+          endfor
+        endif
+      -%}
+      <article class="av-reel__clip{% if forloop.first %} is-on{% endif %}"{% if p != blank %} data-h="{{ p.handle }}" data-id="{{ p.id }}" data-t="{{ p.title | escape }}" data-p="{{ p.price }}"{% if p.featured_image %} data-img="{{ p.featured_image | image_url: width: 400 }}"{% endif %}{% endif %}{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+        <div class="av-reel__media">
+          {%- if src != blank -%}
+            <video class="av-reel__v" muted playsinline disablepictureinpicture preload="none"{% if v.preview_image %} poster="{{ v.preview_image | image_url: width: 720 }}"{% endif %} data-src="{{ src }}"{% if v.alt != blank %} aria-label="{{ v.alt | escape }}"{% endif %}></video>
+          {%- elsif p.featured_image -%}
+            {{ p.featured_image | image_url: width: 1000 | image_tag: class: 'av-reel__v', widths: '500,750,1000', sizes: '(min-width: 990px) 40vw, 100vw', loading: 'lazy', alt: p.title }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'av-reel__v' }}
+          {%- endif -%}
+        </div>
+        <div class="av-reel__copy">
+          <h2 class="av-h av-reel__t">{%- render 'av-label', inline: true -%}{% for w in words %} <span class="av-w" style="--w:{{ forloop.index0 }}">{{ w | escape }}</span>{% endfor %}</h2>
+          <div class="av-reel__meta">
+            {%- if p != blank -%}
+              <p class="av-m av-reel__p">{{ p.title | escape }} / {{ p.price | money }}</p>
+            {%- endif -%}
+            {%- if cta != blank -%}
+              <a class="av-btn av-reel__go" href="{{ url }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ cta | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+  <div class="av-reel__ui">
+    <div class="av-reel__bars" aria-hidden="true">{% for block in section.blocks %}<i><b></b></i>{% endfor %}</div>
+    <div class="av-reel__top">
+      <p class="av-m av-reel__n" aria-hidden="true"><span data-n>01</span> / {% if n < 10 %}0{% endif %}{{ n }}</p>
+      <div class="av-reel__ctl">
+        <button type="button" class="av-reel__b" data-play aria-pressed="false">pause</button>
+        <button type="button" class="av-reel__b" data-sound aria-pressed="false">sound off</button>
+      </div>
+    </div>
+    {%- if n > 1 -%}
+      <button type="button" class="av-reel__tap av-reel__tap--l" data-dir="-1" aria-label="{{ section.settings.prev_label | escape }}"></button>
+      <button type="button" class="av-reel__tap av-reel__tap--r" data-dir="1" aria-label="{{ section.settings.next_label | escape }}"></button>
+    {%- endif -%}
+    {%- if section.settings.hint != blank -%}
+      <p class="av-m av-reel__hint" aria-hidden="true">{{ section.settings.hint | escape }}</p>
+    {%- endif -%}
+  </div>
+  <div class="av-reel__cut" aria-hidden="true">{%- render 'av-label' -%}</div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ARVERNA reel",
+  "class": "av-section",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "cta", "label": "Button label", "default": "shop this" },
+    { "type": "text", "id": "hint", "label": "Hint on first view", "default": "tap for next / hold to pause / double tap to save" },
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "The ARVERNA reel" },
+    { "type": "text", "id": "prev_label", "label": "Previous button, for screen readers", "default": "Previous look" },
+    { "type": "text", "id": "next_label", "label": "Next button, for screen readers", "default": "Next look" }
+  ],
+  "blocks": [
+    {
+      "type": "clip",
+      "name": "Clip",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Vertical (9:16) works best. Each clip plays up to 9 seconds." },
+        { "type": "product", "id": "product", "label": "Product", "info": "Used for the button, the price line and double-tap to save." },
+        { "type": "text", "id": "words", "label": "Sentence after the label", "default": "jacket you won't take off." },
+        { "type": "text", "id": "cta", "label": "Button label", "info": "Leave empty to use the section's label." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to link to the product." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "ARVERNA reel", "blocks": [ { "type": "clip" }, { "type": "clip" }, { "type": "clip" } ] }
+  ]
+}
+{% endschema %}
