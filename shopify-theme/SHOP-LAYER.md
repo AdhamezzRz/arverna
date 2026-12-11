@@ -22,13 +22,27 @@ The checkout can't be themed from code on the Grow plan, so set these in the edi
 ## Safe to remove
 Delete the three `av-shop` lines in `layout/theme.liquid` and the theme goes back to the wishlist-only state.
 
-## The mark: the ARVERNA label
-The "a." mark was retired because it clashed with another brand. Its replacement is the label: ARVE over RNA, stacked in a box (`snippets/av-label.liquid`, styles `.av-lbl` in `assets/av-brand.css`).
-- **Full size:** the loading screen, the end of "long story short", the menu watermark and the top of the poster maker.
-- **Inline** (`render 'av-label', inline: true`): where "a." used to start a phrase. The hero, the shop index, the quiz answer and the poster field use it.
-- **Copy:** no "a." phrases and no square full stops.
-  - Index title: "it's all on the label."
+## The mark: the orbit (a•)
+The "a." mark was retired because it clashed with another brand. Its replacement keeps the idea (a lowercase a and one round dot) but the dot sits at the a's top-right shoulder like a moon (`snippets/av-label.liquid`, styles `.av-lbl` in `assets/av-brand.css`).
+- **Motion:** the dot drifts round the a as the page scrolls (`--av-orb`, set in `av-brand.js`). It swings in on the loading screen and in the reel's cut between clips, and spins once when a linked mark is hovered. All of this is off under reduced motion.
+- **Full size:** the loading screen, the end of "long story short", the menu watermark, the reel cut, the poster maker and the footer band.
+- **Inline** (`render 'av-label', inline: true`): it reads as the word "a" at the start of a phrase. The reel, the shop index, the quiz answer and the poster field use it.
+- **Header:** phones show the mark alone; from 750px the mark is followed by ARVERNA. The old logo image stays in the header settings but is hidden by `av-shop.css`.
+- **Favicon:** `assets/av-favicon.png`, linked from `layout/theme.liquid` (the favicon setting is no longer read).
+- **Hang tags:** every product card wears a small tag with the mark, carrying the card's badge text (sale, sold out). Tags swing with scroll speed (`--av-sw`, `av-shop.js`).
+- **Footer band:** the mark, huge, rising out of the bottom of every page, with "everything orbits around you".
+- **Copy:**
+  - Index title: "a wardrobe, line by line."
   - Quiz: "the answer is always arverna."
-  - "Long story short" ends with "it was on the label all along."
-  - Club: "the label club." and "join the list."
+  - "Long story short" ends with "everything orbits around you."
+  - Club: "the orbit club.", "make your own poster." and "join the list."
+  - Menu marquee: "in orbit / arverna".
   - Cart: "your bag."
+
+## The reel (home page hero)
+`sections/av-reel.liquid` with `assets/av-reel.css` and `assets/av-reel.js`. A stories-style video hero that replaces the old hero (still in the template, disabled).
+- Each clip is a block: video (from Files), product or link, and the line after the mark.
+- On phones: tap right/left to move, hold to pause, swipe, double tap to save the clip's product to the wishlist. Clips cut through the mark.
+- On desktop: a deck with the playing clip in the middle and the neighbours greyed at the sides.
+- Only the clip on screen and the next one load. Each plays up to 9 seconds.
+- Clip-to-product links are a best guess and can be changed in the theme editor.

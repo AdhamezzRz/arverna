@@ -66,7 +66,7 @@
   .av-reel__clip:not(.is-on) .av-reel__copy{opacity:0}
   .av-reel__clip:not(.is-on):hover{opacity:.8}
   .av-reel__t{font-size:calc(var(--cw) * .118)}
-  .av-reel__cut{font-size:calc(var(--cw) * .42)}
+  .av-reel__cut{font-size:calc(var(--cw) * .42);color:var(--av-ink)}.av-reel__cut .av-lbl{text-shadow:none}
   .av-reel::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--av-mid);z-index:0}
 }
 @media (prefers-reduced-motion:reduce){.av-reel__clip{transition:none}}
