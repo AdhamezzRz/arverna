@@ -222,7 +222,7 @@ html.av-bag-on{overflow:hidden}
 .av-hlogo__w{display:none;font-size:15px;letter-spacing:.03em}
 @media (min-width:750px){.av-hlogo .av-lbl{font-size:30px}.av-hlogo__w{display:inline}}
 @media (min-width:990px){.header__logo{width:auto!important;max-width:none!important;flex:none!important;overflow:visible!important}}
-@media (min-width:990px){.av-hlogo .av-lbl{font-size:36px}.av-hlogo__w{font-size:19px}}
+@media (min-width:990px){.av-hlogo .av-lbl{font-size:30px}.av-hlogo__w{font-size:15px}}
 /* ---------- hang tags on product cards ---------- */
 .product-card__media[data-av-tag]{position:relative}
 .av-tagged{display:none!important}
