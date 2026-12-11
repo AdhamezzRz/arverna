@@ -357,7 +357,7 @@
     if (window.__avOrb || reduce) return;
     window.__avOrb = 1;
     var fr = 0;
-    function set() { fr = 0; html.style.setProperty('--av-orb', (Math.sin(window.scrollY / 260) * 34).toFixed(1) + 'deg'); }
+    function set() { fr = 0; html.style.setProperty('--av-orb', (Math.sin(window.scrollY / 300) * 24).toFixed(1) + 'deg'); }
     window.addEventListener('scroll', function () { if (!fr) fr = requestAnimationFrame(set); }, { passive: true });
     set();
   }

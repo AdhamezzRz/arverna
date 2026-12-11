@@ -396,8 +396,58 @@
   }
 
   /* ---------- wiring ---------- */
+
+  /* hang tags: every product card wears a small tag with the mark, hung on a string. It carries the card's own badge (sale, sold out, new) and swings with the speed of the scroll. */
+  var MARK = '<span class="av-lbl"><span>a</span><i></i></span>';
+  function tags() {
+    var list = d.querySelectorAll('product-card .product-card__media:not([data-av-tag])'), i, m, c, b, txt, dark, tag;
+    for (i = 0; i < list.length; i++) {
+      m = list[i]; m.setAttribute('data-av-tag', '1');
+      c = m.closest('product-card') || m.parentNode;
+      b = c.querySelector('.custom-badge') || c.querySelector('.product-card__badge');
+      txt = b ? (b.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase() : '';
+      dark = !!(b && /sold/.test(b.className + ' ' + txt));
+      if (b && txt.length < 22) b.classList.add('av-tagged'); else txt = txt.length < 22 ? txt : '';
+      tag = d.createElement('span');
+      tag.className = 'av-tag' + (dark ? ' av-tag--dark' : '') + (txt ? '' : ' av-tag--plain');
+      tag.setAttribute('aria-hidden', 'true');
+      tag.style.setProperty('--f', (0.75 + ((i * 37) % 50) / 100).toFixed(2));
+      tag.innerHTML = '<i class="av-tag__s"></i><span class="av-tag__b"><i class="av-tag__h"></i>' + MARK + (txt ? '<span class="av-tag__t"></span>' : '') + '</span>';
+      if (txt) tag.querySelector('.av-tag__t').textContent = txt;
+      m.appendChild(tag);
+    }
+  }
+  function swing() {
+    if (w.__avSw || (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    w.__avSw = 1;
+    var a = 0, v = 0, last = w.scrollY, lt = 0, run = 0;
+    function step(t) {
+      var y = w.scrollY, dt = lt ? Math.min(48, t - lt) : 16, vel = (y - last) / dt;
+      last = y; lt = t;
+      v += Math.max(-1.4, Math.min(1.4, vel)) * 0.9;
+      v += -a * 0.06; v *= 0.86; a += v;
+      a = Math.max(-26, Math.min(26, a));
+      html.style.setProperty('--av-sw', a.toFixed(2) + 'deg');
+      if (Math.abs(a) < 0.05 && Math.abs(v) < 0.05 && Math.abs(vel) < 0.01) { run = 0; lt = 0; html.style.setProperty('--av-sw', '0deg'); return; }
+      run = requestAnimationFrame(step);
+    }
+    w.addEventListener('scroll', function () { if (!run) { last = last || w.scrollY; run = requestAnimationFrame(step); } }, { passive: true });
+  }
+  /* footer: the mark, huge, rising out of the bottom of the page */
+  function footBand() {
+    var f = d.querySelector('footer.footer') || d.querySelector('.footer') || d.querySelector('footer');
+    if (!f || d.querySelector('.av-fband')) return;
+    var el = d.createElement('div');
+    el.className = 'av-fband';
+    el.innerHTML = '<p class="av-m av-fband__l"><span>everything orbits around you</span><span>&copy; ' + new Date().getFullYear() + ' arverna</span></p><a class="av-fband__mk" href="/" aria-label="ARVERNA home">' + MARK + '</a>';
+    f.appendChild(el);
+  }
+
   function start() {
     boot('icons', icons);
+    boot('tags', tags);
+    boot('swing', swing);
+    boot('foot', footBand);
     boot('menu', menu);
     boot('sizes', sizes);
     boot('buy', function () { buyButtons(d); quick(d); });
@@ -409,7 +459,7 @@
     boot('cart', cartPage);
     if (w.MutationObserver) {
       var t = 0;
-      new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { boot('buy', function () { buyButtons(d); quick(d); }); boot('icons', icons); boot('sizes', sizes); }, 150); }).observe(d.body, { childList: true, subtree: true });
+      new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { boot('buy', function () { buyButtons(d); quick(d); }); boot('icons', icons); boot('sizes', sizes); boot('tags', tags); }, 150); }).observe(d.body, { childList: true, subtree: true });
     }
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bag && !bag.hidden) closeBag(); });
   }

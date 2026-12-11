@@ -218,6 +218,29 @@ html.av-bag-on{overflow:hidden}
 /* ---------- header: the orbit mark + wordmark ---------- */
 .header__logo .header__logo__image,.header__logo .header__logo__text{display:none!important}
 .av-hlogo{display:inline-flex;align-items:baseline;gap:.3em;color:var(--av-ink);font-family:var(--av-display);font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap}
-.av-hlogo .av-lbl{font-size:27px}
-.av-hlogo__w{font-size:15px;letter-spacing:.03em}
+.av-hlogo .av-lbl{font-size:34px}
+.av-hlogo__w{display:none;font-size:15px;letter-spacing:.03em}
+@media (min-width:750px){.av-hlogo .av-lbl{font-size:30px}.av-hlogo__w{display:inline}}
 @media (min-width:990px){.av-hlogo .av-lbl{font-size:36px}.av-hlogo__w{font-size:19px}}
+/* ---------- hang tags on product cards ---------- */
+.product-card__media[data-av-tag]{position:relative}
+.av-tagged{display:none!important}
+.av-tag{position:absolute;left:14px;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transform:rotate(calc(var(--av-sw,0deg) * var(--f,1)));pointer-events:none;filter:drop-shadow(0 3px 5px rgba(42,42,40,.16));will-change:transform}
+.av-tag__s{display:block;width:1px;height:16px;background:rgba(42,42,40,.55)}
+.av-tag__b{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:38px;padding:9px 7px 8px;background:var(--av-ivory);color:var(--av-ink);clip-path:polygon(24% 0,76% 0,100% 13%,100% 100%,0 100%,0 13%)}
+.av-tag__h{display:block;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:rgba(42,42,40,.5)}
+.av-tag .av-lbl{font-size:17px}
+.av-tag .av-lbl>i{transform:none}
+.av-tag__t{font-family:var(--av-mono);font-weight:500;font-size:8px;line-height:1.1;letter-spacing:.12em;text-transform:uppercase;max-width:62px;text-align:center}
+.av-tag--dark .av-tag__b{background:var(--av-ink);color:var(--av-ivory)}
+.av-tag--dark .av-tag__h{background:rgba(245,242,236,.55)}
+.product-card:hover .av-tag{animation:av-tag-nudge 1.1s var(--av-ease)}
+@keyframes av-tag-nudge{0%{transform:rotate(0)}20%{transform:rotate(9deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@media (max-width:749px){.av-tag{left:9px}.av-tag__s{height:11px}.av-tag__b{min-width:32px;padding:7px 5px 6px}.av-tag .av-lbl{font-size:14px}.av-tag__t{font-size:7px;max-width:50px}}
+@media (prefers-reduced-motion:reduce){.av-tag{transform:none!important;animation:none!important}}
+/* ---------- footer: the mark rising out of the page ---------- */
+.av-fband{position:relative;overflow:hidden;background:var(--av-ink);color:var(--av-ivory);padding:22px var(--av-gut,16px) 0;margin-top:24px}
+.av-fband__l{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--av-grey);font-size:10px}
+.av-fband__mk{display:block;height:min(36vw,330px);margin-top:12px;color:inherit;text-decoration:none;text-align:center}
+.av-fband .av-lbl{font-size:min(58vw,520px);line-height:.86}
+.av-fband__mk:focus-visible{outline:2px solid var(--av-ivory);outline-offset:-6px}
