@@ -433,6 +433,7 @@
     var items = bar.querySelectorAll('.announcement-bar__content:not(.splide__slide--clone)'), seen = {}, list = [], i, t, a;
     for (i = 0; i < items.length; i++) {
       t = (items[i].textContent || '').replace(/\s+/g, ' ').trim();
+      t = t.replace(/^["'\u201c\u201d\u00ab\u00bb\s]+|["'\u201c\u201d\u00ab\u00bb\s]+$/g, '');
       a = items[i].querySelector('a[href]');
       if (t && !seen[t]) { seen[t] = 1; list.push({ t: t, h: a ? a.getAttribute('href') : '' }); }
     }
@@ -440,7 +441,8 @@
     var one = '', k, n = Math.max(2, Math.ceil(6 / list.length));
     for (k = 0; k < n; k++) for (i = 0; i < list.length; i++) one += '<span class="av-tick__i" dir="auto">' + (list[i].h ? '<a tabindex="-1" href="' + esc(list[i].h) + '">' : '') + esc(list[i].t) + (list[i].h ? '</a>' : '') + '</span><span class="av-tick__s"></span>';
     var box = d.createElement('div');
-    box.className = 'av-tick';
+    /* Arabic and Hebrew lines travel left to right, so each sentence arrives from its start */
+    box.className = 'av-tick' + (/[\u0590-\u08ff]/.test(list.map(function (x) { return x.t; }).join('')) ? ' av-tick--rtl' : '');
     box.innerHTML = '<p class="visually-hidden">' + esc(list.map(function (x) { return x.t; }).join(' / ')) + '</p><div class="av-tick__t" aria-hidden="true"><div class="av-tick__h">' + one + '</div><div class="av-tick__h">' + one + '</div></div>';
     var inner = bar.querySelector('.announcement-bar__inner');
     (inner ? inner.parentNode : bar).insertBefore(box, inner || null);

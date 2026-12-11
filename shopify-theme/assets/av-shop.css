@@ -17,7 +17,7 @@
   .menu-drawer-icon:hover .av-burger__b{stroke-dasharray:17 30}
 }
 summary.menu-drawer-icon>span{display:flex;align-items:center;justify-content:center}
-html body .menu-drawer-container summary.menu-drawer-icon .av-burger{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important}
+html body .menu-drawer-container summary.menu-drawer-icon .av-burger{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;transform:none!important}
 .header__utils .av-meicon,.header__utils .av-bagicon{width:24px;height:24px}
 
 /* the count on the bag: the orbit dot with a number in it */
@@ -258,4 +258,5 @@ html.av-bag-on{overflow:hidden}
 .av-tick__s{flex:none;width:5px;height:5px;margin:0 22px;border-radius:50%;background:currentColor;opacity:.55}
 .av-tick:hover .av-tick__t,.av-tick:active .av-tick__t{animation-play-state:paused}
 @keyframes av-tick{to{transform:translate3d(-50%,0,0)}}
+.av-tick--rtl .av-tick__t{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){.av-tick__t{animation:none}}
