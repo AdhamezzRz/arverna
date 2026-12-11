@@ -17,13 +17,13 @@
         assign cta = block.settings.cta | default: section.settings.cta
         assign words = block.settings.words | strip | split: ' '
         assign src = ''
-        assign best = 99999
         if v != blank
           for s in v.sources
             if s.mime_type == 'video/mp4'
-              assign dh = s.height | minus: 720 | abs
-              if dh < best
-                assign best = dh
+              if src == blank
+                assign src = s.url
+              endif
+              if s.url contains '720p'
                 assign src = s.url
               endif
             endif
@@ -82,7 +82,7 @@
   "max_blocks": 10,
   "settings": [
     { "type": "text", "id": "cta", "label": "Button label", "default": "shop this" },
-    { "type": "text", "id": "hint", "label": "Hint on first view", "default": "tap for next / hold to pause / double tap to save" },
+    { "type": "text", "id": "hint", "label": "Hint on first view", "default": "tap: next / hold: pause / double tap: save" },
     { "type": "text", "id": "label", "label": "Name for screen readers", "default": "The ARVERNA reel" },
     { "type": "text", "id": "prev_label", "label": "Previous button, for screen readers", "default": "Previous look" },
     { "type": "text", "id": "next_label", "label": "Next button, for screen readers", "default": "Next look" }

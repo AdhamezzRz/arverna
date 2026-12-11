@@ -1,4 +1,4 @@
-/* ARVERNA "a." layer. Plain JS, no dependencies. Every feature boots on its own so one failure cannot stop the others. */
+/* ARVERNA brand layer. Plain JS, no dependencies. Every feature boots on its own so one failure cannot stop the others. */
 (function () {
   'use strict';
   var d = document, html = d.documentElement;
@@ -210,7 +210,7 @@
     upd();
   }
 
-  /* poster maker: make your own label */
+  /* poster maker: make your own poster */
   function maker(root) {
     var canvas = root.querySelector('canvas'), input = root.querySelector('input[type=text]');
     if (!canvas || !canvas.getContext || !input) return;
@@ -272,14 +272,11 @@
       return grain;
     }
     function label(x, y, px, col) {
-      fontD(px); spacing((-0.01 * px) + 'px');
-      var a = ctx.measureText('ARVE').width, b = ctx.measureText('RNA').width, lw = px * 0.075, pv = px * 0.14, ph = px * 0.2, lh = px * 0.84;
-      var bw = Math.max(a, b) + ph * 2 + lw * 2, bh = lh * 2 + pv * 2 + lw * 2;
+      fontD(px); spacing('0px');
+      var a = ctx.measureText('a').width, r = px * 0.1;
       ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillRect(x, y, bw, lw); ctx.fillRect(x, y + bh - lw, bw, lw); ctx.fillRect(x, y, lw, bh); ctx.fillRect(x + bw - lw, y, lw, bh);
-      ctx.fillText('ARVE', x + lw + ph, y + lw + pv + px * 0.72);
-      ctx.fillText('RNA', x + lw + ph, y + lw + pv + lh + px * 0.72);
-      spacing('0px');
+      ctx.fillText('a', x, y + px * 0.78);
+      ctx.beginPath(); ctx.arc(x + a + px * 0.07 + r, y + px * 0.2 + r, r, 0, Math.PI * 2); ctx.fill();
     }
     function draw() {
       var c = pal[bg], toks = tokens(), f = fit(toks);
@@ -288,7 +285,7 @@
       try { ctx.fillStyle = ctx.createPattern(noise(), 'repeat'); ctx.fillRect(0, 0, W, H); } catch (e) {}
       ctx.fillStyle = c[1]; ctx.textBaseline = 'alphabetic';
       fontM(25); spacing('3.5px');
-      label(M, M, 92, c[1]);
+      label(M, M, 118, c[1]);
       fontM(25); spacing('3.5px');
       ctx.textAlign = 'right'; ctx.fillText(club, W - M, M + 22);
       ctx.textAlign = 'left'; ctx.fillText(site, M, H - M);
@@ -355,7 +352,18 @@
     }
   }
 
+  /* the orbit: the dot of the mark drifts round its a as the page scrolls */
+  function orbit() {
+    if (window.__avOrb || reduce) return;
+    window.__avOrb = 1;
+    var fr = 0;
+    function set() { fr = 0; html.style.setProperty('--av-orb', (Math.sin(window.scrollY / 260) * 34).toFixed(1) + 'deg'); }
+    window.addEventListener('scroll', function () { if (!fr) fr = requestAnimationFrame(set); }, { passive: true });
+    set();
+  }
+
   function init() {
+    orbit();
     boot('[data-av-hero]', hero);
     boot('[data-av-index]', index);
     boot('[data-av-quiz]', quiz);

@@ -12,9 +12,16 @@
 .av-h{font-family:var(--av-display);font-weight:900;font-stretch:125%;letter-spacing:-.012em;line-height:1;text-transform:lowercase;margin:0;color:inherit}
 .av-m{font-family:var(--av-mono);font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;margin:0;color:inherit}
 .av-dot{font-style:normal}.av-dot::before{content:"."}
-.av-lbl{display:inline-flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;border:.075em solid currentColor;padding:.14em .2em .12em;font-family:var(--av-display);font-weight:900;font-stretch:125%;font-style:normal;line-height:.84;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
-.av-lbl>span{display:block}
-.av-lbl--in{font-size:.44em;vertical-align:.14em;margin-right:.08em}
+/* The ARVERNA mark, "the orbit": a lowercase a with a round dot at its shoulder, like a moon. The dot drifts round the a as the page scrolls (--av-orb, set in av-brand.js). */
+.av-lbl{position:relative;display:inline-block;padding-right:.27em;font-family:var(--av-display);font-weight:900;font-stretch:125%;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:baseline}
+.av-lbl>span{display:inline-block}
+.av-lbl>i{position:absolute;right:0;top:.2em;width:.2em;height:.2em;border-radius:50%;background:currentColor;transform-origin:-.44em .43em;transform:rotate(var(--av-orb,0deg))}
+.av-lbl--in{margin-right:.06em}
+@keyframes av-orbit-in{0%{transform:rotate(-320deg) scale(.2);opacity:0}25%{opacity:1}100%{transform:rotate(var(--av-orb,0deg)) scale(1);opacity:1}}
+.av-lbl.is-flip>i{animation:av-orbit-in 1.1s var(--av-ease) both}
+a:hover .av-lbl>i{animation:av-orbit-spin .8s var(--av-ease)}
+@keyframes av-orbit-spin{from{transform:rotate(var(--av-orb,0deg))}to{transform:rotate(calc(var(--av-orb,0deg) + 360deg))}}
+@media (prefers-reduced-motion:reduce){.av-lbl>i{transform:none!important;animation:none!important}}
 .av-w{display:inline-block}
 .av-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--av-ink);background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0;transition:background-color .2s var(--av-ease),color .2s var(--av-ease),transform .12s var(--av-ease)}
 .av-btn::after{content:"";width:8px;height:8px;background:currentColor;flex:none}
@@ -44,13 +51,12 @@ body .button,body .shopify-payment-button__button--unbranded,body .field__input,
 
 /* ---------- preloader: arverna. -> a. -> the full stop opens into the page ---------- */
 .av-pre{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:var(--av-ivory);color:var(--av-ink);overflow:hidden;pointer-events:none;font-size:clamp(46px,11vw,150px);
-  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) calc(50% + .428em) calc(50% + .167em)/0 0 no-repeat;-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) calc(50% + .428em) calc(50% + .167em)/0 0 no-repeat;mask-composite:exclude;
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) calc(50% + .62em) calc(50% - .42em)/0 0 no-repeat;-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,linear-gradient(#000 0 0) calc(50% + .62em) calc(50% - .42em)/0 0 no-repeat;mask-composite:exclude;
   animation:av-pre-hole .95s cubic-bezier(.65,0,.35,1) 1.5s forwards,av-pre-out .2s linear 2.45s forwards}
 html.av-pre-on .av-pre{display:flex}
 .av-pre .av-lbl{font-size:1.2em;animation:av-stamp .75s var(--av-ease) .1s both}
-.av-pre .av-lbl>span{animation:av-pre-in .55s var(--av-ease) .3s both}
-.av-pre .av-lbl>span+span{animation-delay:.42s}
+.av-pre .av-lbl>i{animation:av-orbit-in 1.1s var(--av-ease) .25s both}
 @keyframes av-stamp{0%{opacity:0;transform:scale(1.22) rotate(-3deg)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes av-pre-in{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 @keyframes av-pre-x{to{max-width:0;opacity:0}}
@@ -148,7 +154,7 @@ html:not(.av-js) .av-hero__dots,html:not(.av-js) .av-hero__count{display:none}
 .av-quiz__btn:active{transform:scale(.98)}
 .av-quiz__let{position:relative;display:inline-block;font-size:clamp(50px,6.6vw,100px);min-width:1.45em}
 .av-quiz__let .n{display:none}
-.av-quiz__let .av-lbl--in{font-size:.32em;vertical-align:.3em;margin:0}
+.av-quiz__let .av-lbl--in{font-size:.9em;margin:0}
 .av-quiz__opt:not(.is-picked) .av-quiz__ring{visibility:hidden}
 .av-quiz__txt{font-size:clamp(12px,1.1vw,15px)}
 .av-quiz__ring{position:absolute;left:-.3em;top:-.36em;width:1.9em;height:1.5em;overflow:visible;pointer-events:none}
@@ -174,7 +180,7 @@ html.av-js .av-quiz.is-done .av-quiz__end{opacity:1;transform:none}
 .av-short__mk{display:grid;place-items:center}
 .av-short__mk>*{grid-area:1/1}
 .av-short .av-word{--k:clamp(0,calc((var(--t,0) - .18)*2.8),1);opacity:calc(1 - var(--k));transform:scale(calc(1 - var(--k)*.4));filter:blur(calc(var(--k)*6px))}
-.av-short .av-lbl{--k:clamp(0,calc((var(--t,0) - .36)*3),1);font-size:min(12.5vw,210px);opacity:var(--k);transform:scale(calc(1.3 - var(--k)*.3)) rotate(calc((1 - var(--k))*-4deg))}
+.av-short .av-lbl{--k:clamp(0,calc((var(--t,0) - .36)*3),1);font-size:min(30vw,420px);opacity:var(--k);transform:scale(calc(1.3 - var(--k)*.3)) rotate(calc((1 - var(--k))*-4deg))}
 .av-short__cap{display:grid;justify-items:center}
 .av-short__a,.av-short__b{grid-area:1/1}
 .av-short__a{opacity:clamp(0,calc(1 - (var(--t,0) - .5)*8),1)}

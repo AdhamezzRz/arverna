@@ -96,9 +96,9 @@
       var ig = w.AV_IG ? '<a class="av-mfoot__l" href="' + esc(w.AV_IG) + '" target="_blank" rel="noopener">instagram<span>@arvernacom</span></a>' : '';
       utils.insertAdjacentHTML('beforeend',
         '<div class="av-mfoot"><button type="button" class="av-mfoot__l" data-av-wish-open>wishlist<span data-av-wish-count-m>00</span></button>' + ig + '</div>' +
-        '<p class="av-mline" aria-hidden="true"><span>read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span><span>read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp; read the label &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span></p>');
+        '<p class="av-mline" aria-hidden="true"><span>in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp; in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp; in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span><span>in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp; in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp; in orbit &nbsp;/&nbsp; arverna &nbsp;/&nbsp;</span></p>');
     }
-    drawer.insertAdjacentHTML('beforeend', '<span class="av-mmark" aria-hidden="true"><span class="av-lbl"><span>ARVE</span><span>RNA</span></span></span>');
+    drawer.insertAdjacentHTML('beforeend', '<span class="av-mmark" aria-hidden="true"><span class="av-lbl"><span>a</span><i></i></span></span>');
     var wc = function () {
       var el = drawer.querySelector('[data-av-wish-count-m]'), n2 = 0;
       try { n2 = (JSON.parse(localStorage.getItem('avWish') || '[]') || []).length; } catch (e) {}
