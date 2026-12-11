@@ -5,8 +5,6 @@
   var d = document, w = window, KEY = 'avWish', MAX = 60, mem = [];
   var ROOT = (w.Shopify && w.Shopify.routes && w.Shopify.routes.root) || '/';
   var MONEY = w.AV_MONEY || '{{amount}}';
-  var LINE = ['0110110', '1001001', '1000001', '0100010', '0010100', '0001000'];
-  var FULL = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
   var cache = {}, panel = null, shared = null, lastFocus = null, toastT = 0;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -41,16 +39,10 @@
     return src + (src.indexOf('?') < 0 ? '?' : '&') + 'width=' + wd;
   }
 
-  /* ---- the heart: drawn from the same square as the full stop ---- */
-  /* every pixel is a full stop: a square with a hairline gap, so the heart reads as dot matrix */
+  /* ---- the heart: one hairline, filled when the piece is saved ---- */
+  var HP = 'M12 20.2s-7.6-4.5-7.6-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.6 2.5c0 5.6-7.6 10.1-7.6 10.1z';
   function heart() {
-    var s = '<svg class="av-heart" viewBox="0 0 7 6" width="24" height="21" aria-hidden="true" focusable="false">', x, y, k;
-    for (y = 0; y < 6; y++) for (x = 0; x < 7; x++) {
-      k = (5 - y) * 2 + Math.abs(x - 3);
-      if (LINE[y].charAt(x) === '1') s += '<rect class="av-heart__o" style="--k:' + k + '" x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
-      else if (FULL[y].charAt(x) === '1') s += '<rect class="av-heart__in" style="--k:' + k + '" x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
-    }
-    return s + '</svg>';
+    return '<svg class="av-heart" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="av-heart__in" d="' + HP + '"/><path class="av-heart__o" d="' + HP + '"/></svg>';
   }
 
   /* motion helpers, shared with the bag (av-shop.js) */

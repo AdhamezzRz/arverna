@@ -1,9 +1,10 @@
 /* ARVERNA wishlist. Uses the tokens and primitives from av-brand.css. Light by design, phone first. */
 
 /* ---------- the heart ---------- */
-.av-heart{display:block;fill:currentColor;overflow:visible}
-.av-heart rect{transform-box:fill-box;transform-origin:center}
-.av-heart__in{opacity:.16}
+.av-heart{display:block;overflow:visible}
+.av-heart__o{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
+.av-heart__in{fill:currentColor;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+[aria-pressed="true"]>.av-heart .av-heart__in{transform:none}
 [aria-pressed="true"]>.av-heart .av-heart__in{opacity:1}
 .av-wish{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--av-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .av-wish:focus-visible,.av-wish-nav__b:focus-visible,.av-wl__x:focus-visible,.av-wl__rm:focus-visible,.av-wl__sz:focus-visible,.av-wl__name:focus-visible,.av-toast__b:focus-visible{outline:3px solid var(--av-ink);outline-offset:2px}
@@ -11,10 +12,8 @@
 .av-wish:active{transform:scale(.92)}
 @media (prefers-reduced-motion:no-preference){
   .av-wish{transition:transform .16s var(--av-ease),background-color .2s var(--av-ease),color .2s var(--av-ease)}
-  .av-heart__in{transition:opacity .18s linear}
-  .av-wish.is-pop>.av-heart rect{animation:av-px .46s var(--av-ease) both;animation-delay:calc(var(--k)*22ms)}
+  .av-heart__in{transition:opacity .18s linear,transform .4s var(--av-ease)}
   .av-wish.is-pop>.av-heart{animation:av-heart-pop .6s var(--av-ease)}
-  @keyframes av-px{0%{transform:scale(.2)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
   @keyframes av-heart-pop{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
   .is-bump{animation:av-bump .5s var(--av-ease)}
   @keyframes av-bump{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.94)}100%{transform:scale(1)}}
@@ -28,7 +27,7 @@
 
 /* on product cards */
 .av-wish-host{position:relative}
-.av-wish--card{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;background:rgba(251,250,247,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.av-wish--card{position:absolute;top:8px;right:8px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(251,250,247,.92)}
 .av-wish--card .av-wish__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .av-wish--card[aria-pressed="true"]{background:var(--av-ink);color:var(--av-ivory)}
 
@@ -52,9 +51,9 @@
 /* in the header */
 .av-wish-nav{display:flex;align-items:center}
 .av-wish-nav__b{-webkit-appearance:none;appearance:none;position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.av-wish-nav__b .av-heart{width:24px;height:auto}
+.av-wish-nav__b .av-heart{width:24px;height:24px}
 @media (max-width:899px){.av-wish-nav__b{width:32px}}
-.av-wish-nav__n{position:absolute;top:3px;right:0;min-width:17px;height:17px;padding:0 4px;display:flex;align-items:center;justify-content:center;background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:10px;line-height:1}
+.av-wish-nav__n{position:absolute;top:3px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:10px;line-height:1}
 .av-wish-nav__n[hidden]{display:none}
 
 /* ---------- toast ---------- */

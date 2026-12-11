@@ -1,25 +1,28 @@
 /* ARVERNA shop layer: pixel icons, menu, add to bag, bag sheet, cart page. Uses tokens from av-brand.css. Phone first. */
 
-/* ---------- pixel icons ---------- */
-.av-px{display:block;fill:currentColor;overflow:visible}
-.av-px rect{transform-box:fill-box;transform-origin:center}
-.av-px__in{opacity:.16}
-.av-bagicon.is-full .av-px__in{opacity:1}
+/* ---------- line icons: one hairline weight; the orbit dot shows when something is waiting ---------- */
+.av-ic{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.av-ic__head,.av-ic__dot{fill:currentColor;stroke:none}
+.av-ic__dot{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.av-bagicon.is-full .av-ic__dot{transform:none;opacity:1}
+.av-burger__a,.av-burger__b{transform-box:view-box;transform-origin:12px 12px}
+.av-burger__b{stroke-dasharray:9 30}
+.menu-drawer-container.menu-opening .av-burger__a,.menu-drawer-container[open]:not(.av-closing) .av-burger__a{transform:translateY(3px) rotate(45deg)}
+.menu-drawer-container.menu-opening .av-burger__b,.menu-drawer-container[open]:not(.av-closing) .av-burger__b{transform:translateY(-3px) rotate(-45deg);stroke-dasharray:17 30}
 @media (prefers-reduced-motion:no-preference){
-  .av-px__in{transition:opacity .25s linear;transition-delay:calc(var(--k)*12ms)}
-}
-.av-burger rect{transform:translate(calc(var(--x0)*1px),calc(var(--y0)*1px));transform-box:view-box;transform-origin:0 0}
-.menu-drawer-container.menu-opening .av-burger rect,.menu-drawer-container[open]:not(.av-closing) .av-burger rect{transform:translate(calc(var(--x1)*1px),calc(var(--y1)*1px))}
-@media (prefers-reduced-motion:no-preference){
-  .av-burger rect{transition:transform .5s var(--av-ease);transition-delay:calc(var(--k)*14ms)}
+  .av-ic__dot{transition:transform .5s var(--av-ease),opacity .2s linear}
+  .av-burger__a,.av-burger__b{transition:transform .45s var(--av-ease),stroke-dasharray .45s var(--av-ease)}
+  .header__utils a:hover .av-ic,.header__utils button:hover .av-ic,.header__utils a:hover .av-heart,.header__utils button:hover .av-heart{transform:translateY(-1px)}
+  .av-ic,.av-heart{transition:transform .25s var(--av-ease)}
+  .menu-drawer-icon:hover .av-burger__b{stroke-dasharray:17 30}
 }
 summary.menu-drawer-icon>span{display:flex;align-items:center;justify-content:center}
 html body .menu-drawer-container summary.menu-drawer-icon .av-burger{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important}
-.header__utils .av-meicon,.header__utils .av-bagicon{width:24px;height:auto}
+.header__utils .av-meicon,.header__utils .av-bagicon{width:24px;height:24px}
 
-/* the count on the bag: a full stop with a number in it */
+/* the count on the bag: the orbit dot with a number in it */
 #cart-icon{position:relative;display:flex}
-#cart-icon .cart-item-count{position:absolute;top:-7px;right:-9px;left:auto;bottom:auto;display:flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:0;background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:10px;line-height:1;letter-spacing:0}
+#cart-icon .cart-item-count{position:absolute;top:-6px;right:-8px;left:auto;bottom:auto;display:flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:10px;line-height:1;letter-spacing:0}
 #cart-icon .cart-item-count.av-zero{display:none}
 
 /* ---------- the menu ---------- */
@@ -29,7 +32,7 @@ html body .menu-drawer-container summary.menu-drawer-icon .av-burger{display:blo
 #menu-drawer .menu-drawer__menu>li{border-bottom:1px solid var(--av-mid)}
 #menu-drawer .menu-drawer__menu-item{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 0;font-family:var(--av-display);font-weight:900;font-stretch:125%;font-size:clamp(24px,7.2vw,36px);line-height:1;letter-spacing:-.012em;text-transform:lowercase;color:var(--av-ink);background:none}
 #menu-drawer .menu-drawer__menu-item>svg{display:none}
-#menu-drawer summary.menu-drawer__menu-item::after{content:"";flex:none;width:10px;height:10px;margin-left:auto;background:currentColor}
+#menu-drawer summary.menu-drawer__menu-item::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border-radius:50%;background:currentColor}
 #menu-drawer .av-mn{flex:none;width:22px;align-self:flex-start;padding-top:.32em;font-family:var(--av-mono);font-weight:500;font-size:11px;letter-spacing:.08em;color:var(--av-stone)}
 #menu-drawer .av-mn-sale .menu-drawer__menu-item{color:var(--av-ink);background:linear-gradient(var(--av-ink),var(--av-ink)) 0 100%/0 3px no-repeat}
 #menu-drawer .av-mn-sale .menu-drawer__menu-item::after{content:"up to 50%";flex:none;margin-left:auto;padding:6px 8px;background:var(--av-ink);color:var(--av-ivory);font-family:var(--av-mono);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -97,7 +100,7 @@ body .av-add:disabled{background:var(--av-mid);color:var(--av-ink);cursor:not-al
 
 /* quick add on product cards */
 body .product-card__form__btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:rgba(251,250,247,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--av-ink);box-shadow:none}
-body .product-card__form__btn .av-qicon{width:22px;height:auto}
+body .product-card__form__btn .av-qicon{width:22px;height:22px}
 body .product-card__form__btn:active{background:var(--av-ink);color:var(--av-ivory)}
 
 /* sticky bars (product and cart) */
@@ -226,7 +229,7 @@ html.av-bag-on{overflow:hidden}
 /* ---------- hang tags on product cards ---------- */
 .product-card__media[data-av-tag]{position:relative}
 .av-tagged{display:none!important}
-.av-tag{position:absolute;left:14px;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transform:rotate(calc(var(--av-sw,0deg) * var(--f,1)));pointer-events:none;filter:drop-shadow(0 3px 5px rgba(42,42,40,.16));will-change:transform}
+.av-tag{position:absolute;left:14px;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transform:rotate(calc(var(--av-sw,0deg) * var(--f,1)));pointer-events:none;contain:layout style}
 .av-tag__s{display:block;width:1px;height:16px;background:rgba(42,42,40,.55)}
 .av-tag__b{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:38px;padding:9px 7px 8px;background:var(--av-ivory);color:var(--av-ink);clip-path:polygon(24% 0,76% 0,100% 13%,100% 100%,0 100%,0 13%)}
 .av-tag__h{display:block;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:rgba(42,42,40,.5)}
@@ -245,3 +248,14 @@ html.av-bag-on{overflow:hidden}
 .av-fband__mk{display:block;height:min(46vw,400px);margin-top:12px;color:inherit;text-decoration:none;text-align:center}
 .av-fband .av-lbl{font-size:min(58vw,520px);line-height:.86}
 .av-fband__mk:focus-visible{outline:2px solid var(--av-ivory);outline-offset:-6px}
+/* ---------- the shipping bar: one endless line ---------- */
+.announcement-bar.av-ticked .announcement-bar__inner{display:none!important}
+.av-tick{position:relative;flex:1 1 auto;min-width:0;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.av-tick__t{display:flex;width:max-content;animation:av-tick var(--d,30s) linear infinite}
+.av-tick__h{display:flex;align-items:center;flex:none}
+.av-tick__i{display:inline-block;padding:9px 0;white-space:nowrap;unicode-bidi:isolate}
+.av-tick__i a{color:inherit;text-decoration:none}
+.av-tick__s{flex:none;width:5px;height:5px;margin:0 22px;border-radius:50%;background:currentColor;opacity:.55}
+.av-tick:hover .av-tick__t,.av-tick:active .av-tick__t{animation-play-state:paused}
+@keyframes av-tick{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.av-tick__t{animation:none}}

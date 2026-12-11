@@ -21,39 +21,21 @@
   function boot(name, fn) { try { fn(); } catch (e) { if (w.console) console.warn('[av-shop] ' + name, e); } }
   function motion() { return w.AVMotion || { burst: function () {}, fly: function (a, b, c, done) { if (done) done(); }, picOf: function () { return null; } }; }
 
-  /* ---------- pixel icons: every pixel is a full stop ---------- */
-  function grid(rows, cls) {
-    var s = '<svg class="av-px ' + cls + '" viewBox="0 0 7 6" width="24" height="21" aria-hidden="true" focusable="false">', x, y, c;
-    for (y = 0; y < rows.length; y++) for (x = 0; x < 7; x++) {
-      c = rows[y].charAt(x);
-      if (c === '1') s += '<rect x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
-      else if (c === '2') s += '<rect class="av-px__in" style="--k:' + ((5 - y) * 7 + x) + '" x="' + (x + 0.08) + '" y="' + (y + 0.08) + '" width=".84" height=".84"/>';
-    }
-    return s + '</svg>';
-  }
-  var BAG = ['0011100', '0100010', '1111111', '1222221', '1222221', '1111111'];
-  var ME = ['0011100', '0011100', '0000000', '0011100', '0111110', '1111111'];
-  function burger() {
-    var from = [], to = [], i, s = '<svg class="av-px av-burger" viewBox="0 0 7 7" width="24" height="24" aria-hidden="true" focusable="false">';
-    for (i = 0; i < 7; i++) { from.push([i, 1]); from.push([i, 3]); from.push([i, 5]); }
-    for (i = 0; i < 7; i++) to.push([i, i]);
-    for (i = 0; i < 7; i++) if (i !== 3) to.push([i, 6 - i]);
-    for (i = 0; i < from.length; i++) {
-      var t = to[i % to.length];
-      s += '<rect x=".08" y=".08" width=".84" height=".84" style="--x0:' + from[i][0] + ';--y0:' + from[i][1] + ';--x1:' + t[0] + ';--y1:' + t[1] + ';--k:' + i + '"/>';
-    }
-    return s + '</svg>';
-  }
+  /* ---------- line icons: one hairline weight, and the orbit dot where something is waiting ---------- */
+  function svg(cls, body) { return '<svg class="av-ic ' + cls + '" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + body + '</svg>'; }
+  function bagIcon(cls) { return svg(cls, '<path class="av-ic__l" d="M8.6 8.4V7.2a3.4 3.4 0 0 1 6.8 0v1.2"/><path class="av-ic__l" d="M4.8 8.4h14.4l-1.1 10.9a1.6 1.6 0 0 1-1.6 1.4H7.5a1.6 1.6 0 0 1-1.6-1.4z"/><circle class="av-ic__dot" cx="19.6" cy="4.6" r="2.1"/>'); }
+  function meIcon(cls) { return svg(cls, '<circle class="av-ic__head" cx="12" cy="7.6" r="3.3"/><path class="av-ic__l" d="M4.9 20.4c.9-4 3.7-6.2 7.1-6.2s6.2 2.2 7.1 6.2"/>'); }
+  function burger() { return svg('av-burger', '<path class="av-burger__a" d="M3.5 9h17"/><path class="av-burger__b" d="M3.5 15h17"/>'); }
   function icons() {
     var cart = d.getElementById('cart-icon');
     if (cart && !cart.querySelector('.av-bagicon')) {
       var old = cart.querySelector(':scope > svg');
-      if (old) { old.insertAdjacentHTML('afterend', grid(BAG, 'av-bagicon')); old.remove(); }
+      if (old) { old.insertAdjacentHTML('afterend', bagIcon('av-bagicon')); old.remove(); }
     }
     var acc = d.querySelector('.header__utils a[href*="/account"]');
     if (acc && !acc.querySelector('.av-meicon')) {
       var o2 = acc.querySelector('svg');
-      if (o2) { o2.insertAdjacentHTML('afterend', grid(ME, 'av-meicon')); o2.remove(); }
+      if (o2) { o2.insertAdjacentHTML('afterend', meIcon('av-meicon')); o2.remove(); }
     }
     var sum = d.querySelector('summary.menu-drawer-icon');
     if (sum && !sum.querySelector('.av-burger')) {
@@ -145,7 +127,7 @@
       b = list[i];
       b.setAttribute('data-av-q', '1');
       var keep = b.querySelector('.visually-hidden');
-      b.innerHTML = (keep ? keep.outerHTML : '<span class="visually-hidden">Add to bag</span>') + grid(BAG, 'av-qicon');
+      b.innerHTML = (keep ? keep.outerHTML : '<span class="visually-hidden">Add to bag</span>') + bagIcon('av-qicon');
     }
   }
   function sticky() {
@@ -443,8 +425,33 @@
     f.appendChild(el);
   }
 
+
+  /* the shipping bar: one slow, endless line instead of slides. Messages are joined by the orbit dot. Pauses on hover and touch. */
+  function ticker() {
+    var bar = d.querySelector('.announcement-bar');
+    if (!bar || bar.querySelector('.av-tick')) return;
+    var items = bar.querySelectorAll('.announcement-bar__content:not(.splide__slide--clone)'), seen = {}, list = [], i, t, a;
+    for (i = 0; i < items.length; i++) {
+      t = (items[i].textContent || '').replace(/\s+/g, ' ').trim();
+      a = items[i].querySelector('a[href]');
+      if (t && !seen[t]) { seen[t] = 1; list.push({ t: t, h: a ? a.getAttribute('href') : '' }); }
+    }
+    if (!list.length) return;
+    var one = '', k, n = Math.max(2, Math.ceil(6 / list.length));
+    for (k = 0; k < n; k++) for (i = 0; i < list.length; i++) one += '<span class="av-tick__i" dir="auto">' + (list[i].h ? '<a tabindex="-1" href="' + esc(list[i].h) + '">' : '') + esc(list[i].t) + (list[i].h ? '</a>' : '') + '</span><span class="av-tick__s"></span>';
+    var box = d.createElement('div');
+    box.className = 'av-tick';
+    box.innerHTML = '<p class="visually-hidden">' + esc(list.map(function (x) { return x.t; }).join(' / ')) + '</p><div class="av-tick__t" aria-hidden="true"><div class="av-tick__h">' + one + '</div><div class="av-tick__h">' + one + '</div></div>';
+    var inner = bar.querySelector('.announcement-bar__inner');
+    (inner ? inner.parentNode : bar).insertBefore(box, inner || null);
+    bar.classList.add('av-ticked');
+    var h = box.querySelector('.av-tick__h');
+    box.style.setProperty('--d', Math.max(18, Math.round(h.scrollWidth / 42)) + 's');
+  }
+
   function start() {
     boot('icons', icons);
+    boot('ticker', ticker);
     boot('tags', tags);
     boot('swing', swing);
     boot('foot', footBand);
