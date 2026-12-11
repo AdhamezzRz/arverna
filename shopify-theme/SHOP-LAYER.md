@@ -46,3 +46,9 @@ The "a." mark was retired because it clashed with another brand. Its replacement
 - On desktop: a deck with the playing clip in the middle and the neighbours greyed at the sides.
 - Only the clip on screen and the next one load. Each plays up to 9 seconds.
 - Clip-to-product links are a best guess and can be changed in the theme editor.
+
+## Icons, shipping line and a calmer home page
+- **Icons** (`av-shop.js`, `av-wish.js`): thin line icons, stroke 1.55, drawn as inline SVG. The menu is two lines (the lower one short) that cross into an X when the drawer opens. The bag gets a small dot, the orbit, once something is in it. The heart fills from the centre when a piece is saved.
+- **Shipping line** (`ticker()` in `av-shop.js`): the announcement bar's messages run as one slow, endless line joined by dots. Arabic and Hebrew text travels left to right so each sentence arrives from its start. It pauses on hover or touch and stands still for reduced motion. Edit the messages in the announcement bar as usual.
+- **Home page**: the orbit club, the quiz and the collection links are switched off (Theme editor → Home page; turn any back on there). The order is reel, Just Landed, the index, the looks, the scroll line, jackets, the strip.
+- **Reel video**: each clip streams Shopify's adaptive HLS where the browser plays it (iPhone, Android, recent Chrome), so phones get a size that fits their screen and connection. Other browsers get the MP4.
