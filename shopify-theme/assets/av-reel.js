@@ -25,7 +25,11 @@
     function vid(i) { var c = clips[(i + n) % n]; return c ? c.querySelector('video') : null; }
     function load(i) {
       var v = vid(i);
-      if (v && !v.getAttribute('src') && v.getAttribute('data-src')) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); }
+      if (!v || v.getAttribute('src') || !v.getAttribute('data-src')) return;
+      /* phones that play HLS get the adaptive stream: the right size for the screen and the connection */
+      var hls = v.getAttribute('data-hls');
+      v.preload = 'auto';
+      v.src = hls && v.canPlayType('application/vnd.apple.mpegurl') ? hls : v.getAttribute('data-src');
     }
     function live() { return !paused && !held && inView && !d.hidden; }
     function dur() { var v = vid(cur); return v && v.duration && isFinite(v.duration) ? Math.min(v.duration, CAP) : IMG; }

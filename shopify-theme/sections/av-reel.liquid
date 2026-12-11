@@ -17,8 +17,12 @@
         assign cta = block.settings.cta | default: section.settings.cta
         assign words = block.settings.words | strip | split: ' '
         assign src = ''
+        assign hls = ''
         if v != blank
           for s in v.sources
+            if s.format == 'm3u8' or s.url contains '.m3u8'
+              assign hls = s.url
+            endif
             if s.mime_type == 'video/mp4'
               if src == blank
                 assign src = s.url
@@ -33,7 +37,7 @@
       <article class="av-reel__clip{% if forloop.first %} is-on{% endif %}"{% if p != blank %} data-h="{{ p.handle }}" data-id="{{ p.id }}" data-t="{{ p.title | escape }}" data-p="{{ p.price }}"{% if p.featured_image %} data-img="{{ p.featured_image | image_url: width: 400 }}"{% endif %}{% endif %}{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
         <div class="av-reel__media">
           {%- if src != blank -%}
-            <video class="av-reel__v" muted playsinline disablepictureinpicture preload="none"{% if v.preview_image %} poster="{{ v.preview_image | image_url: width: 720 }}"{% endif %} data-src="{{ src }}"{% if v.alt != blank %} aria-label="{{ v.alt | escape }}"{% endif %}></video>
+            <video class="av-reel__v" muted playsinline disablepictureinpicture preload="none"{% if v.preview_image %} poster="{{ v.preview_image | image_url: width: 720 }}"{% endif %} data-src="{{ src }}"{% if hls != blank %} data-hls="{{ hls }}"{% endif %}{% if v.alt != blank %} aria-label="{{ v.alt | escape }}"{% endif %}></video>
           {%- elsif p.featured_image -%}
             {{ p.featured_image | image_url: width: 1000 | image_tag: class: 'av-reel__v', widths: '500,750,1000', sizes: '(min-width: 990px) 40vw, 100vw', loading: 'lazy', alt: p.title }}
           {%- else -%}
