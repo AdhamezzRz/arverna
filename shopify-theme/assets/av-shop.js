@@ -424,7 +424,7 @@
     function step(t) {
       var y = w.scrollY, dt = lt ? Math.min(48, t - lt) : 16, vel = (y - last) / dt;
       last = y; lt = t;
-      v += Math.max(-1.4, Math.min(1.4, vel)) * 0.9;
+      v += Math.max(-2.4, Math.min(2.4, vel)) * 1.5;
       v += -a * 0.06; v *= 0.86; a += v;
       a = Math.max(-26, Math.min(26, a));
       html.style.setProperty('--av-sw', a.toFixed(2) + 'deg');

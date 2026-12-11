@@ -217,7 +217,7 @@ html.av-bag-on{overflow:hidden}
 .av-sticky.is-on~.av-toast{bottom:calc(92px + var(--av-pbar,0px) + env(safe-area-inset-bottom,0px))}
 /* ---------- header: the orbit mark + wordmark ---------- */
 .header__logo .header__logo__image,.header__logo .header__logo__text{display:none!important}
-.av-hlogo{display:inline-flex;align-items:baseline;gap:.3em;color:var(--av-ink);font-family:var(--av-display);font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap}
+.av-hlogo{display:inline-flex;align-items:baseline;gap:9px;color:var(--av-ink);font-family:var(--av-display);font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap}
 .av-hlogo .av-lbl{font-size:34px}
 .av-hlogo__w{display:none;font-size:15px;letter-spacing:.03em}
 @media (min-width:750px){.av-hlogo .av-lbl{font-size:30px}.av-hlogo__w{display:inline}}
@@ -241,6 +241,6 @@ html.av-bag-on{overflow:hidden}
 /* ---------- footer: the mark rising out of the page ---------- */
 .av-fband{position:relative;overflow:hidden;background:var(--av-ink);color:var(--av-ivory);padding:22px var(--av-gut,16px) 0;margin-top:24px}
 .av-fband__l{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--av-grey);font-size:10px}
-.av-fband__mk{display:block;height:min(36vw,330px);margin-top:12px;color:inherit;text-decoration:none;text-align:center}
+.av-fband__mk{display:block;height:min(46vw,400px);margin-top:12px;color:inherit;text-decoration:none;text-align:center}
 .av-fband .av-lbl{font-size:min(58vw,520px);line-height:.86}
 .av-fband__mk:focus-visible{outline:2px solid var(--av-ivory);outline-offset:-6px}
